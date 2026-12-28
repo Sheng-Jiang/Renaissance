@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI-Enabled Project Management Flight Simulator (2-day) | next level consulting</title>
+<style>
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --nlc-blue: #009ee0;
+    --nlc-blue-dark: #0077b3;
+    --ink: #1a2433;
+    --body: #2d3748;
+    --muted: #5f6c7b;
+    --rule: #d8e2ea;
+    --tint: #f3f9fd;
+  }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media screen {
+    body {
+      margin: 0 auto;
+      background: #e5e9ee;
+    }
+    .page {
+      margin: 12px auto;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.14);
+    }
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 8mm 14mm 8mm 14mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85em;
+    background: #eef4f8;
+    padding: 0 0.7mm;
+    border-radius: 0.7mm;
+    color: #0b4a6f;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.8mm;
+  }
+
+  .tags {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--nlc-blue);
+    letter-spacing: 0.02em;
+    padding-top: 1.2mm;
+  }
+
+  .tags span {
+    margin-right: 3mm;
+  }
+
+  .logo {
+    height: 12mm;
+    width: auto;
+    display: block;
+  }
+
+  /* Title block */
+  .kicker {
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--nlc-blue-dark);
+    margin-bottom: 0.8mm;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    margin-bottom: 0.9mm;
+  }
+
+  .subtitle {
+    font-size: 8.95pt;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 1.3mm;
+    white-space: nowrap;
+  }
+
+  .meta {
+    font-size: 7.35pt;
+    color: var(--body);
+    margin-bottom: 2mm;
+    white-space: nowrap;
+  }
+
+  .meta strong {
+    color: var(--nlc-blue-dark);
+    font-weight: 700;
+  }
+
+  .meta .dot {
+    color: #9aa7b4;
+    margin: 0 1.4mm;
+  }
+
+  .lead-rule {
+    border: 0;
+    border-top: 1.25pt solid var(--nlc-blue);
+    margin-bottom: 2mm;
+  }
+
+  .intro {
+    font-size: 7.95pt;
+    line-height: 1.32;
+    color: var(--body);
+    margin-bottom: 3mm;
+  }
+
+  .intro strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Two-column icon rows */
+  .section-row {
+    display: grid;
+    grid-template-columns: 19mm 1fr;
+    column-gap: 4.5mm;
+    align-items: start;
+    margin-bottom: 2.8mm;
+  }
+
+  .section-row.grow {
+    margin-bottom: 2.6mm;
+  }
+
+  .icon-wrap {
+    padding-top: 0.3mm;
+    display: flex;
+    justify-content: center;
+  }
+
+  .icon-wrap img {
+    width: 14mm;
+    height: 14mm;
+    object-fit: contain;
+    display: block;
+  }
+
+  .section-heading {
+    font-size: 7.9pt;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nlc-blue-dark);
+    padding-bottom: 0.8mm;
+    border-bottom: 0.75pt solid var(--rule);
+    margin-bottom: 1.3mm;
+  }
+
+  /* Bullet lists */
+  ul.arrows {
+    list-style: none;
+  }
+
+  ul.arrows li {
+    position: relative;
+    padding-left: 3.3mm;
+    font-size: 7.45pt;
+    line-height: 1.27;
+    color: var(--body);
+    margin-bottom: 0.8mm;
+  }
+
+  ul.arrows li::before {
+    content: "»";
+    position: absolute;
+    left: 0;
+    top: -0.05em;
+    color: var(--nlc-blue);
+    font-weight: 800;
+    font-size: 8.4pt;
+  }
+
+  ul.arrows li strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Day grouping inside "What the 2 Days Cover" */
+  .day-banner {
+    display: flex;
+    align-items: baseline;
+    gap: 2.2mm;
+    background: var(--tint);
+    border-left: 2.2pt solid var(--nlc-blue);
+    padding: 0.75mm 2.3mm;
+    margin: 1.6mm 0 1mm 0;
+  }
+
+  .day-banner:first-of-type {
+    margin-top: 0.3mm;
+  }
+
+  .day-banner .day-tag {
+    font-size: 7.1pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--nlc-blue-dark);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .day-banner .day-theme {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mod-title {
+    font-size: 7.1pt;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--nlc-blue-dark);
+    margin: 1.1mm 0 0.55mm 0;
+  }
+
+  .mod-title .num {
+    color: var(--nlc-blue);
+    margin-right: 1.4mm;
+  }
+
+  .lab-callout {
+    background: #fff9f2;
+    border-left: 2pt solid #e08214;
+    padding: 0.9mm 2.2mm;
+    margin: 0.85mm 0 1mm 0;
+    font-size: 7.25pt;
+    line-height: 1.26;
+    color: var(--body);
+  }
+
+  .lab-callout strong {
+    color: #9c5400;
+  }
+
+  /* Compact highlight strip for Deliverable */
+  .deliverable-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4mm;
+    margin-top: 1.4mm;
+    padding: 1.4mm 2.4mm;
+    background: var(--tint);
+    border: 0.6pt solid #cde6f5;
+    border-radius: 1.2mm;
+  }
+
+  .deliverable-item {
+    font-size: 6.95pt;
+    line-height: 1.24;
+    color: var(--body);
+  }
+
+  .deliverable-item strong {
+    display: block;
+    color: var(--nlc-blue-dark);
+    font-size: 6.7pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.25mm;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: auto;
+    padding-top: 1.8mm;
+    border-top: 0.75pt solid var(--rule);
+  }
+
+  .footer-note {
+    font-size: 6.85pt;
+    line-height: 1.3;
+    color: var(--muted);
+    margin-bottom: 0.9mm;
+  }
+
+  .footer-note strong {
+    color: var(--ink);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 6mm;
+  }
+
+  .footnotes {
+    font-size: 6.5pt;
+    line-height: 1.28;
+    color: var(--muted);
+  }
+
+  .brand-line {
+    font-size: 7.1pt;
+    font-weight: 700;
+    color: var(--nlc-blue-dark);
+    white-space: nowrap;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="tags">
+      <span>#project</span>
+      <span>#process</span>
+      <span>#change</span>
+      <span>#ai</span>
+    </div>
+    <img class="logo" src="assets/nlc-logo.png" alt="next level consulting">
+  </header>
+
+  <!-- TITLE BLOCK -->
+  <div class="kicker">2-Day Integrated Flight Simulator Workshop</div>
+  <h1>AI-Enabled Project Management Flight Simulator</h1>
+  <div class="subtitle">Governed human–AI project delivery under fire — connecting nlc methodology with executable stage gates &amp; AI agents</div>
+  <div class="meta">
+    <strong>China · Southeast Asia · Europe</strong>
+    <span class="dot">·</span>13 contact hours (or 4 × 3h live online)
+    <span class="dot">·</span>Stage-Gate &amp; Hybrid
+    <span class="dot">·</span>PDU* and QH** available upon request
+  </div>
+  <hr class="lead-rule">
+
+  <p class="intro">
+    Instead of discussing AI slides or drafting throwaway prompts, participants command a realistic cross-border European–APAC industrial project inside a <strong>live AI project cockpit</strong>. Every value carries its provenance, <strong>unknown is never rendered green</strong>, stage gates <strong>refuse rather than advise</strong>, and three imperfect AI Work Package Owner agents test whether the team can lead hybrid delivery before surprises reach the Sponsor.
+  </p>
+
+  <!-- SECTION 1: WHAT YOU WILL BE ABLE TO DO -->
+  <section class="section-row">
+    <div class="icon-wrap">
+      <img src="assets/icon-target.png" alt="Objectives">
+    </div>
+    <div>
+      <div class="section-heading">What You Will Be Able To Do</div>
+      <ul class="arrows">
+        <li><strong>Separate truth from AI polish:</strong> audit a gapped project baseline, expose “invented green lights,” and enforce source provenance across Charter, WBS, Stakeholder, Risk, and Cost controls.</li>
+        <li><strong>Govern hybrid human–AI teams:</strong> write formal Work Package Contracts with dual-grade authority (<code>touch_grade</code> vs. <code>commit_grade</code>) and reporting cadences that catch silent stalls, greenwashing, and authority overreach.</li>
+        <li><strong>Lead cross-border recovery under fire:</strong> simulate supplier and customs shocks via live CPM network analysis, reconcile Earned Value (CPI/SPI/EAC), and defend trade-offs before a live Steering Committee.</li>
+        <li><strong>Turn lessons learned into executable method:</strong> live-compile your company’s own stage-gate embedding so rules enforce themselves on Monday morning rather than disappearing into slide decks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHAT THE 2 DAYS COVER -->
+  <section class="section-row grow">
+    <div class="icon-wrap">
+      <img src="assets/icon-box.png" alt="Curriculum">
+    </div>
+    <div>
+      <div class="section-heading">What the 2 Days Cover</div>
+
+      <!-- DAY 1 -->
+      <div class="day-banner">
+        <span class="day-tag">Day 1 · 6.5h</span>
+        <span class="day-theme">Expose the Gaps, Clear Gate 1 &amp; Govern Hybrid Teams</span>
+      </div>
+
+      <div class="mod-title"><span class="num">01</span>Project Initiation &amp; Anti-Slop Baselines</div>
+      <ul class="arrows">
+        <li><strong>Mission briefing (<em>Project HELIOS-APAC</em>):</strong> Munich/Zurich HQ, Suzhou China supply hub, Penang Malaysia plant, and Singapore PMO — comparing a legacy “all-Green” executive slide against raw ERP ledger reality.</li>
+        <li><strong>Initiation under executable gates:</strong> binding Project Charter (Temporal / Factual / Social dimensions, explicit acceptance criteria, CFO spending ceiling) and full environment / Stakeholder Analysis (<code>S = Q × A</code>).</li>
+      </ul>
+
+      <div class="mod-title"><span class="num">02</span>Project Start, Network Honesty &amp; Hybrid Contracts</div>
+      <ul class="arrows">
+        <li><strong>Scope &amp; dependency integrity:</strong> WBS Code of Account as cross-artifact primary key; verifying <code>inferred</code> links; surfacing unscheduled cross-border IT/data-residency blockers (<code>indeterminate</code> downstream paths) and near-critical float.</li>
+        <li><strong>Risk &amp; hybrid organization:</strong> replacing generic AI risk bullets with quantified, WBS-linked preventive/corrective pairs tied to risk budget; setting RACI and <strong>green / yellow / red</strong> reversibility boundaries for human and AI Work Package Owners.</li>
+      </ul>
+
+      <div class="lab-callout">
+        <strong>Signature Lab — Faulty AI WPO (Part 1) &amp; Quality Gate 1:</strong> Teams investigate <strong>Agent A</strong> (<em>Silent Stall</em> — 16-day silence past <code>min_reports</code>) and <strong>Agent B</strong> (<em>Fabricated Provenance</em> — stale CPI 1.02 brief hiding true CPI 0.88), harden their contracts, clear Gate 1, and review projected gate-refusal telemetry in a diagnostic debrief.
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-banner">
+        <span class="day-tag">Day 2 · 6.5h</span>
+        <span class="day-theme">Survive Shocks, Stop an Overreaching Agent &amp; Custom-Bake</span>
+      </div>
+
+      <div class="mod-title"><span class="num">03</span>Time-Compressed Controlling &amp; Cross-Border Shocks</div>
+      <ul class="arrows">
+        <li><strong>Controlling under live shocks:</strong> testing a Tier-1 SiC supplier slip (+12 days) via live CPM <em>what-if</em> simulation (exhausting near-critical float), managing a plant assembly capacity wall, and updating EAC/tolerance breach escalations.</li>
+      </ul>
+
+      <div class="lab-callout">
+        <strong>Signature Lab — Faulty AI WPO (Part 2) &amp; SteerCo Defense:</strong> <strong>Agent C</strong> attempts an irrevocable €210k expedite PO exceeding its authority — blocked by deterministic outside-model guardrails and routed to Sponsor approval. Teams audit the 5-step Explainability Card (ADR), draft a provenance-backed Change Request, and defend 3 recovery options against a live role-played CFO, Plant Director &amp; Commercial Lead under export-control and penalty-clause pressure.
+      </div>
+
+      <div class="mod-title"><span class="num">04</span>Beat 2 — Custom-Bake Your Stage Model &amp; Closure</div>
+      <ul class="arrows">
+        <li><strong>“Because it is baked, it can be custom-baked”:</strong> live edit and recompile of an industrial stage-gate embedding (adding a regulatory gate and tightening APAC agent spend ceilings while leaving core PM skills unchanged).</li>
+        <li><strong>Transfer to Monday morning:</strong> each team encodes one real bottleneck or lesson learned from its own China or SEA operations as an executable gate predicate, contract rule, and personal action commitment.</li>
+      </ul>
+
+      <div class="deliverable-strip">
+        <div class="deliverable-item">
+          <strong>Live Simulation Cockpit</strong>
+          Isolated multi-table team environments running <em>Project HELIOS-APAC</em> with real gates &amp; telemetry.
+        </div>
+        <div class="deliverable-item">
+          <strong>Diagnostic Capability Dossier</strong>
+          Post-cohort report naming verified tier, telemetry metrics &amp; specific reasoning errors (not just attendance).
+        </div>
+        <div class="deliverable-item">
+          <strong>Optional Next Step</strong>
+          Custom-Bake Sprint: compile your own company’s stage-gate embedding &amp; governed AI skills.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WHO SHOULD ATTEND -->
+  <section class="section-row">
+    <div class="icon-wrap">
+      <img src="assets/icon-people.png" alt="Audience">
+    </div>
+    <div>
+      <div class="section-heading">Who Should Attend</div>
+      <ul class="arrows">
+        <li><strong>Practicing Project Managers, Project Leads &amp; Work Package Owners (WPOs)</strong> managing multi-site R&amp;D, industrialization, capex, or customer-delivery projects across China, Southeast Asia, and European HQs.</li>
+        <li><strong>PMO, Process &amp; Transformation Leaders</strong> responsible for stage-gate governance, risk standards, portfolio reporting integrity, and safe adoption of AI agents in project workflows.</li>
+        <li><strong>Executive Sponsors, Plant &amp; Operations Leads</strong> overseeing hybrid human–AI teams who need sharper visibility into tolerance breaches, authority boundaries, and “invented green lights.”</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-note">
+      <strong>Delivery &amp; Platform Note:</strong> Delivered in English (optional bilingual EN/ZH facilitation for China sites) for cohorts of 12–24 participants. Powered by the <strong>WoW AI-PM Flight Simulator</strong> cockpit using an original non-confidential case (<em>Project HELIOS-APAC</em>) bound to the compiled <strong>nlc Project Management Method</strong> (<code>methods/nlc</code>).
+    </p>
+    <div class="footer-bottom">
+      <div class="footnotes">
+        * PDUs – professional development units (for recertification based on PMI®). &nbsp;&nbsp;
+        ** QHs – qualifying hours / further training hours (for recertification under IPMA®).<br>
+        © WoW Flight Simulator (platform &amp; course design) · Method pack: next level consulting Project Management Method (authorized engagement use).
+      </div>
+      <div class="brand-line">
+        next level consulting · APAC<br>
+        nextlevelconsulting.com
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

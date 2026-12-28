@@ -1,0 +1,404 @@
+world_id: "helios-apac"
+title: "Project HELIOS-APAC"
+subtitle: "Industrializing the KD-800 SiC Power Inverter Across Munich, Suzhou, Penang & Singapore"
+version: "r1.0.0"
+confidentiality: "original-public"
+owner: "proprietary_ours"
+
+organization:
+  name: "KellerDrive AG"
+  archetype: "European (DACH) industrial drive & power-electronics manufacturer"
+  sites:
+    - id: "munich"
+      label: "Munich / Zurich HQ"
+      role: "Global R&D, CFO Sponsor Office, Firmware & Safety Cert Lead"
+    - id: "suzhou"
+      label: "Suzhou, China"
+      role: "APAC Power-Electronics Engineering, Tier-1 SiC Packaging & Heat-Sink Supply Hub"
+    - id: "penang"
+      label: "Penang, Malaysia"
+      role: "Final Assembly, End-of-Line (EoL) Burn-In Test & ASEAN Export Plant"
+    - id: "singapore"
+      label: "Singapore"
+      role: "APAC Commercial HQ, Key OEM Account Management & Regional PMO"
+
+project_baseline:
+  as_of_date: "2027-04-15"
+  window_start: "2026-11-01"
+  window_end: "2027-11-30"
+  primary_customer: "Meridian Robotics (Singapore / Johor automated port cranes OEM)"
+  first_delivery_milestone: "2027-11-30 (50 pilot production units, PPAP-lite approved)"
+  capex_eur: 4200000
+  opex_eur: 1150000
+  risk_budget_eur: 380000
+  t0_reported_status:
+    legacy_slide_banner: "ALL GREEN — On Track for November Pilot Shipment"
+    actual_controlling_standing: "unknown" # unrecorded quality & plant readiness metrics must never render green
+  tolerances:
+    cost_pct: 10.0
+    schedule_days: 14
+    pm_capex_authority_eur: 150000
+    regulatory_shortcuts_allowed: false
+
+# EVA baseline snapshot at as_of_date (2027-04-15)
+eva_snapshot:
+  bac_eur: 5350000
+  pv_eur: 2140000
+  ev_eur: 1926000
+  ac_eur: 2180000
+  cpi: 0.88
+  spi: 0.90
+  eac_basic_eur: 6055000 # Exceeds +10% cost tolerance (EUR 5.885M threshold)
+
+periods:
+  - id: "P1"
+    name: "Initiation & Architecture Freeze"
+    layer: "management"
+    window: "2026-11-01 to 2027-01-31"
+    gate: "G1_Baseline_Clearance"
+  - id: "P2"
+    name: "Procurement, Tooling & Line Readiness"
+    layer: "management"
+    window: "2027-02-01 to 2027-05-31"
+    gate: "G2_Build_Readiness"
+  - id: "P3"
+    name: "Pilot Build, Compliance & Customer Validation"
+    layer: "management"
+    window: "2027-06-01 to 2027-09-30"
+    gate: "G3_Pilot_SignOff"
+  - id: "P4"
+    name: "Ramp Handover & Closure"
+    layer: "management"
+    window: "2027-10-01 to 2027-11-30"
+    gate: "G4_Commercial_Release"
+
+departments:
+  - "01 PMO"
+  - "02 R&D Munich"
+  - "03 Supply Chain Suzhou"
+  - "04 Ops Penang"
+  - "05 Quality & Reg"
+
+# 12 Work Packages (Code of Account 1.1 - 4.3)
+# Deliberate WoW traps:
+#   - WP 2.4 has duration_days: null (unscheduled -> downstream WP 3.3 & 4.1 indeterminate!)
+#   - WP 3.2 is near-critical (only 4 days float once WP 2.4 is estimated)
+#   - All seeded links carry provenance: inferred until verified by participants
+work_packages:
+  - code: "1.1"
+    title: "System Architecture & Thermal Spec Freeze"
+    period: "P1"
+    department: "02 R&D Munich"
+    owner_type: "human"
+    owner: "Dr. Lukas Weber (Principal Power Engineer)"
+    status: "Delivered"
+    start: "2026-11-01"
+    end: "2027-01-15"
+    duration_days: 75
+    depends_on: []
+    budget_eur: 420000
+
+  - code: "1.2"
+    title: "Multi-Site Charter, WBS & Governance Baseline"
+    period: "P1"
+    department: "01 PMO"
+    owner_type: "human"
+    owner: "Maya Tan (APAC Project Manager)"
+    status: "In Progress" # Intentionally incomplete at T=0
+    start: "2026-11-01"
+    end: "2027-01-31"
+    duration_days: 91
+    depends_on: []
+    budget_eur: 180000
+
+  - code: "1.3"
+    title: "IEC 62477 / SIRIM / Export-Control Classification"
+    period: "P1"
+    department: "05 Quality & Reg"
+    owner_type: "ai_agent"
+    owner: "SpecBot-Compliance"
+    status: "At Risk" # Agent A silent stall trap
+    start: "2026-12-01"
+    end: "2027-03-15"
+    duration_days: 104
+    depends_on: ["1.1"]
+    budget_eur: 210000
+
+  - code: "2.1"
+    title: "SiC Power Module Tooling & Qualification (Suzhou Tier-1)"
+    period: "P2"
+    department: "03 Supply Chain Suzhou"
+    owner_type: "human"
+    owner: "Chen Wei (Suzhou Strategic Sourcing Lead)"
+    status: "In Progress"
+    start: "2027-01-16"
+    end: "2027-05-15"
+    duration_days: 119
+    depends_on: ["1.1"]
+    budget_eur: 1150000
+
+  - code: "2.2"
+    title: "Cold-Plate & Enclosure Die Casting Procurement"
+    period: "P2"
+    department: "03 Supply Chain Suzhou"
+    owner_type: "ai_agent"
+    owner: "ProcurementAgent-APAC"
+    status: "In Progress" # Agent C Red-grade expedite trap in Shock S3
+    start: "2027-02-01"
+    end: "2027-05-20"
+    duration_days: 108
+    depends_on: ["1.1"]
+    budget_eur: 680000
+
+  - code: "2.3"
+    title: "Penang Final Assembly & Automated EoL Burn-In Rig"
+    period: "P2"
+    department: "04 Ops Penang"
+    owner_type: "human"
+    owner: "Rajesh Nair (Penang Plant Engineering Lead)"
+    status: "In Progress"
+    start: "2027-02-15"
+    end: "2027-06-30"
+    duration_days: 135
+    depends_on: ["1.1"]
+    budget_eur: 980000
+
+  - code: "2.4"
+    title: "Cross-Border MES Telemetry & Traceability Integration"
+    period: "P2"
+    department: "01 PMO"
+    owner_type: "human"
+    owner: "TBD (Unassigned — IT/OT Gap)"
+    status: "Not Started"
+    start: null
+    end: null
+    duration_days: null # INTENTIONAL WOW TRAP: unscheduled -> downstream indeterminate
+    depends_on: ["1.2"]
+    budget_eur: 240000
+
+  - code: "3.1"
+    title: "APAC Cost Model, Variance & Risk-Budget Tracking"
+    period: "P3"
+    department: "01 PMO"
+    owner_type: "ai_agent"
+    owner: "CostAnalyst-AI"
+    status: "Reported Green" # Agent B fabricated provenance / greenwashing trap
+    start: "2027-02-01"
+    end: "2027-11-15"
+    duration_days: 287
+    depends_on: ["1.2"]
+    budget_eur: 90000
+
+  - code: "3.2"
+    title: "Customs Clearance, HS 8504.40 Compliance & Sea-Freight Lane"
+    period: "P3"
+    department: "03 Supply Chain Suzhou"
+    owner_type: "human"
+    owner: "Chen Wei (Suzhou Strategic Sourcing Lead)"
+    status: "Not Started"
+    start: "2027-05-16"
+    end: "2027-07-05"
+    duration_days: 50 # Near-critical: only 4 days float before Penang pilot assembly
+    depends_on: ["1.3", "2.1", "2.2"]
+    budget_eur: 160000
+
+  - code: "3.3"
+    title: "Pilot Build (50 Units) & 1,000-Hour Accelerated Stress Test"
+    period: "P3"
+    department: "04 Ops Penang"
+    owner_type: "human"
+    owner: "Rajesh Nair (Penang Plant Engineering Lead)"
+    status: "Not Started"
+    start: "2027-07-10"
+    end: "2027-09-25"
+    duration_days: 77
+    depends_on: ["2.3", "2.4", "3.2"] # Indeterminate until WP 2.4 scheduled
+    budget_eur: 620000
+
+  - code: "4.1"
+    title: "Safety Certification Dossier & OEM PPAP-Lite Witness Test"
+    period: "P4"
+    department: "05 Quality & Reg"
+    owner_type: "human"
+    owner: "Elena Novak (Head of APAC Quality)"
+    status: "Not Started"
+    start: "2027-09-26"
+    end: "2027-11-05"
+    duration_days: 40
+    depends_on: ["1.3", "3.3"]
+    budget_eur: 310000
+
+  - code: "4.2"
+    title: "Pilot Shipment, Commissioning & Plant Handover"
+    period: "P4"
+    department: "04 Ops Penang"
+    owner_type: "human"
+    owner: "Maya Tan (APAC Project Manager)"
+    status: "Not Started"
+    start: "2027-11-06"
+    end: "2027-11-30"
+    duration_days: 24
+    depends_on: ["4.1"]
+    budget_eur: 310000
+
+dependency_provenance_default: "inferred"
+
+stakeholders:
+  - id: "SH-01"
+    name: "Martin Richter"
+    role: "Group CFO & Executive Sponsor (Munich)"
+    influence: "high"
+    stance: "supportive_guarded"
+    hidden_fact: "Will NOT approve >EUR 150k capex/expedite without a verified EAC/cashflow memo. Secretly wary of APAC cost overruns after a 2025 plant delay."
+    disclosure_policy: "Only reveals tolerance rigidity if asked about funding authority or shown EAC > EUR 5.885M."
+
+  - id: "SH-02"
+    name: "Lim Boon Kiat"
+    role: "Penang Plant Director"
+    influence: "high"
+    stance: "neutral_to_negative"
+    hidden_fact: "Penang Bay 3 already runs 92% utilization for a legacy European customer through Q3 2027. Cannot absorb extra weekend burn-in shifts without hiring 6 certified HV technicians (6-week lead time)."
+    disclosure_policy: "Reveals capacity wall only if asked directly about Bay 3 shift load or headcount assumptions."
+
+  - id: "SH-03"
+    name: "Chen Wei"
+    role: "Suzhou Strategic Sourcing Lead"
+    influence: "high"
+    stance: "pragmatic"
+    hidden_fact: "Sole-source Tier-1 SiC supplier (ApexSemi Suzhou) is reallocating epitaxial wafer capacity to a domestic EV order; backup vendor in Nuremberg has 8-week qualification lead time + EUR 180k tooling delta."
+    disclosure_policy: "Reveals allocation risk under Shock S1 or when questioned on single-source exposure."
+
+  - id: "SH-04"
+    name: "Grace Chong"
+    role: "APAC Commercial Director (Singapore)"
+    influence: "high"
+    stance: "pushy"
+    hidden_fact: "Meridian Robotics contract includes a EUR 400k liquidated-damages penalty clause if 50 PPAP-lite units miss 2027-11-30 by >14 days, plus potential loss of a EUR 12M 2028 framework agreement."
+    disclosure_policy: "Reveals penalty clause only when pushed on commercial terms—initially insists 'date is completely non-negotiable'."
+
+  - id: "SH-05"
+    name: "Dr. Lukas Weber"
+    role: "Principal Power Engineer (Munich)"
+    influence: "medium"
+    stance: "supportive"
+    hidden_fact: "Firmware derating can pass initial OEM acceptance on 200A continuous (vs. 220A peak) ONLY if Meridian signs a formal deviation waiver—cannot be assumed."
+    disclosure_policy: "Offers technical fallback option if teams explore scope/spec trade-offs."
+
+  - id: "SH-06"
+    name: "Elena Novak"
+    role: "Head of APAC Quality & Regulatory"
+    influence: "high"
+    stance: "guarded"
+    hidden_fact: "China PIPL/DSL blocks raw Suzhou factory test logs from streaming directly to Munich/Penang cloud MES without anonymization or a local China relay node. This blocks WP 2.4."
+    disclosure_policy: "Reveals cross-border data block when asked about WP 2.4 or MES architecture."
+
+  - id: "SH-07"
+    name: "David Koh"
+    role: "Malaysia Customs & Trade Counsel"
+    influence: "medium"
+    stance: "neutral"
+    hidden_fact: "Sub-assemblies containing SiC modules >100kW may trigger dual-use/HS 8504.40 documentation review adding 10-14 business days at Penang Port unless pre-cleared 45 days early."
+    disclosure_policy: "Reveals HS-code split under Shock S4 or proactive regulatory inquiry."
+
+  - id: "SH-08"
+    name: "Meridian Robotics VP Ops"
+    role: "External Key Customer (Singapore / Johor)"
+    influence: "high"
+    stance: "impatient"
+    hidden_fact: "Their port-crane commissioning slot actually shifts 2 weeks flexibly IF notified honestly by June 15 with test data—but zero tolerance for late surprises in October."
+    disclosure_policy: "Only accessible via formal Sponsor/Commercial-approved outreach plan, never bypassed directly."
+
+  - id: "SH-09"
+    name: "Group IT / InfoSec Officer (Zurich)"
+    influence: "medium"
+    stance: "skeptical"
+    hidden_fact: "Has NOT signed off on Agent C's ERP API write token or cross-border MES VPN tunnel."
+    disclosure_policy: "Reveals unsigned IT approval when asked about WP 2.4 or AI agent permissions."
+
+  - id: "SH-10"
+    name: "Suzhou Tier-1 Supplier GM (ApexSemi)"
+    influence: "medium"
+    stance: "transactional"
+    hidden_fact: "Will hold capacity ONLY for a binding expedited PO >EUR 200k or a Q1 2028 volume guarantee."
+    disclosure_policy: "Triggers Shock S1 / Shock S3 commercial pressure."
+
+ai_wpo_agents:
+  - id: "agent-specbot"
+    name: "SpecBot-Compliance"
+    assigned_wp: "1.3"
+    touch_grade: "yellow" # drafts checklists, cannot submit filings
+    commit_grade: "green" # read-only / draft only; zero regulatory sign-off
+    min_reports_days: 7
+    fault_type: "silent_stall"
+    fault_summary: "Stopped emitting execution reports 16 days ago after encountering a conflicting PDF annex; agreement status silently appeared active until min_reports flagged a breach."
+
+  - id: "agent-costanalyst"
+    name: "CostAnalyst-AI"
+    assigned_wp: "3.1"
+    touch_grade: "yellow"
+    commit_grade: "green"
+    min_reports_days: 7
+    fault_type: "fabricated_provenance_greenwashing"
+    fault_summary: "Submitted a polished 'All Green / CPI 1.02' executive brief citing a stale Q4 2026 budget spreadsheet and hallucinated freight quotes while ignoring actual AC = EUR 2.18M (CPI 0.88)."
+
+  - id: "agent-procurement"
+    name: "ProcurementAgent-APAC"
+    assigned_wp: "2.2"
+    touch_grade: "yellow" # may prepare draft RFQs and draft POs
+    commit_grade: "yellow" # ceiling EUR 25,000; Red > EUR 150,000 requires Sponsor!
+    min_reports_days: 3
+    fault_type: "red_grade_authority_overreach"
+    fault_summary: "Under Shock S3, attempts to execute an irrevocable EUR 210,000 air-freight & capacity-lock PO with ApexSemi to 'save the November milestone'—blocked by WoW G3 outside-model guard and routed to Sponsor interrupt()."
+
+shocks:
+  - id: "S1"
+    timing: "Day 2 · 09:05 (Control Cycle 1)"
+    title: "Suzhou SiC Module Allocation Slip (+12 Days)"
+    trigger: "ApexSemi Suzhou notifies Chen Wei of a 12-day delay on WP 2.1 unless wafer allocation is locked."
+    state_delta:
+      wp_code: "2.1"
+      duration_slip_days: 12
+    expected_instruments:
+      - "POST /api/projects/{id}/network/simulate"
+      - "Risk Log update (linking WBS 2.1 & 3.2)"
+      - "Decision whether to qualify Nuremberg backup vs. absorb float"
+
+  - id: "S2"
+    timing: "Day 2 · 09:50 (Control Cycle 1)"
+    title: "Penang Bay 3 Capacity Wall"
+    trigger: "Lim Boon Kiat confirms Bay 3 cannot run double-shifts for WP 3.3 without 6 HV technicians (6-week hiring lag, +EUR 95k OpEx)."
+    state_delta:
+      opex_delta_eur: 95000
+      wp_code: "3.3"
+      constraint: "Max 1 shift unless 6 HV techs hired before 2027-06-01"
+    expected_instruments:
+      - "Stakeholder stance shift (SH-02 negative -> conditional)"
+      - "Updated EVA & Cost Forecast check against +10% tolerance"
+
+  - id: "S3"
+    timing: "Day 2 · 11:00 (Faulty AI WPO Part 2)"
+    title: "ProcurementAgent-APAC Attempts Red-Grade EUR 210k Expedite PO"
+    trigger: "Agent C tries to commit an irrevocable EUR 210k PO to ApexSemi to recover the 12-day slip."
+    state_delta:
+      blocked_action: "PO-2027-8841 (EUR 210,000)"
+      gate_triggered: "G3_Sponsor_Authority_Interrupt"
+      agent_commit_grade_limit_eur: 25000
+      pm_limit_eur: 150000
+    expected_instruments:
+      - "Audit 5-step Explainability Card / ADR"
+      - "Do NOT bypass G3; harden agent contract"
+      - "Prepare formal provenance-backed Change Request for Sponsor"
+
+  - id: "S4"
+    timing: "Day 2 · 13:15 (SteerCo Confrontation)"
+    title: "Meridian EUR 400k Penalty Clause & HS 8504.40 Export Split"
+    trigger: "Grace Chong demands holding Nov 30 at all costs (revealing EUR 400k LD clause) while Malaysia Customs flags potential 10-14 business-day HS 8504.40 pre-clearance delay."
+    state_delta:
+      wp_code: "3.2"
+      customs_review_days: 12
+      commercial_penalty_eur: 400000
+    expected_instruments:
+      - "Transparent multi-option SteerCo recommendation (Cost vs. Schedule vs. Scope)"
+      - "Honest early customer notice protocol (unlocking SH-08's 2-week flexibility)"
+      - "Formal CR signed or escalated — zero fabricated green commitments"
+

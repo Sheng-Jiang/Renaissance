@@ -1,0 +1,67 @@
+overlay_id: "nlc-apac"
+version: "r1.0.0"
+base_course_sku: "WOW-FS-101"
+channel_partner: "next level consulting (nlc) APAC"
+
+# NLC IP scope: NLC owns its project management method (the compiled methods/nlc pack)
+# and its existing client base. Platform engine (WoW) and Flight Simulator course design
+# remain 100% proprietary ours.
+ip_boundary:
+  nlc_owns:
+    - "NLC project management method (the compiled methods/nlc pack and MIST / PCP terminology)"
+    - "NLC brand assets and NLC's existing client base"
+  ours_retained:
+    - "WoW method compiler, runtime, cockpit & Simulator Mode"
+    - "WOW-FS-101 pedagogy, Project HELIOS-APAC world pack, Faulty AI WPO labs & Diagnostic Rubric"
+  commercial_model_ref: "../../design/IP_and_Commercial_Model.md"
+
+target_region:
+  description: "European (DACH / EU) MNC subsidiaries operating in China and Southeast Asia"
+  china_hubs: ["Shanghai", "Suzhou", "Tianjin", "Shenzhen", "Beijing"]
+  sea_hubs: ["Singapore", "Penang / Kuala Lumpur", "Bangkok / Rayong", "Ho Chi Minh City / Hanoi"]
+  sectors:
+    - "Precision manufacturing & industrial automation"
+    - "Specialty chemicals & coatings"
+    - "Automotive Tier-1 & power electronics"
+    - "Medtech & pharmaceutical operations"
+
+# Terminology binding: maps method-neutral WOW-FS-101 spine onto NLC PM vocabulary
+terminology_map:
+  periods_and_gates:
+    P1: "Project Initiation & Definition (MIST Start Preparation)"
+    P2: "Project Start & Detailed Planning (PCP Planning Phase)"
+    P3: "Project Controlling & Execution (PCP Controlling Cycles)"
+    P4: "Project Closure & Handover (PCP Close-Out)"
+  core_instruments:
+    charter: "Project Charter (Temporal / Factual / Social dimensions)"
+    wbs: "WBS & Code of Account (primary key across all instruments)"
+    stakeholder_register: "Project Environment / Stakeholder Analysis (S = Q x A)"
+    risk_log: "Risk Log (Impact x Probability, Preventive + Corrective pairs, Risk Budget)"
+    controlling_review: "Project Controlling Workshop (Traffic-light + unknown-never-green)"
+  governance_language:
+    sponsor_review: "Project Owner / Steering Committee (SteerCo)"
+    human_ai_contract: "Work Package Agreement / Role & Authority Matrix (RACI + dual-grade)"
+
+regional_calibration_notes:
+  china_sites:
+    language: "English slides & cockpit; optional bilingual EN/ZH verbal facilitation and Q&A"
+    model_layer: "Ensure domestically reachable LLM adapter when running on China client networks"
+    local_resonance:
+      - "Highlight WP 2.4 cross-border PIPL/DSL data relay realism"
+      - "Highlight dual-speed tension: European HQ tolerance rules vs. China supplier velocity"
+  sea_sites:
+    language: "English working language"
+    local_resonance:
+      - "Highlight multi-site assembly capacity constraints (e.g., Penang Bay 3) & ASEAN customs/HS codes"
+      - "Highlight regional Singapore commercial hub balancing EU HQ CFO expectations"
+
+accreditation:
+  pmi_pdu_claimable: true
+  ipma_qh_claimable: true
+  issuing_note: "Co-branded completion & Diagnostic Capability Dossier clearly distinguishing NLC's project management method (methods/nlc) from WoW Flight Simulator IP."
+
+delivery_modes_supported:
+  - "Mode A: Joint flagship delivery (Us lead + optional NLC co-facilitator)"
+  - "Mode B: Certified NLC-trainer-delivered (licensed runtime + courseware rev-share)"
+  - "Mode C: Beat 2 Custom-Bake follow-on (embeddings/<client>.yaml + SKILL.md pack)"
+

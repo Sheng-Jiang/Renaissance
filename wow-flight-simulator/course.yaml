@@ -1,0 +1,145 @@
+sku: WOW-FS-101
+title: "WoW Project Management Flight Simulator"
+subtitle: "Governed Human–AI Project Delivery Under Fire"
+version: "r1.0.0"
+release_date: "2026-12-28"
+
+# Independent versioning rule: runtime/tool layer moves separately from pedagogy
+runtime_compatibility:
+  platform: "wow-ai-pm"
+  server_min_version: "2026.11"
+  required_features:
+    - "alpha_state_and_provenance"
+    - "unknown_never_green_controlling"
+    - "network_simulate_cpm"
+    - "agreements_and_min_reports"
+    - "registered_agents_dual_grade"
+    - "change_requests_and_g3_interrupt"
+    - "explainability_card_adr"
+    - "wowc_embedding_recompile"
+  optional_simulator_delta:
+    - "cohort_snapshot_reset"
+    - "facilitator_shock_injector"
+    - "multi_table_telemetry_board"
+
+ip_ownership:
+  platform_engine: "proprietary_ours"
+  course_design: "proprietary_ours"
+  flagship_world_pack: "proprietary_ours_original_public"
+  method_overlay: "swappable"
+  nlc_overlay_scope: "nlc_pm_method_compiled_pack_and_existing_client_base"
+  client_embeddings: "end_client"
+
+formats:
+  enterprise_in_person:
+    duration: "2 days"
+    contact_hours: 13.0
+    cohort_size: "12-24 participants (3-4 tables of 4-6)"
+    language: "en"
+    bilingual_notes: "en-zh optional for China sites"
+  open_web_live_cohort:
+    duration: "4 x 3h sessions over 2 weeks"
+    contact_hours: 12.0
+    cohort_size: "16-30 participants"
+    timezone_bridge: "15:00-18:00 SGT/CST = 08:00-11:00 CET"
+    language: "en"
+
+target_markets:
+  primary_channel: "European (DACH/EU) MNC subsidiaries in China and Southeast Asia via NLC revenue-share"
+  secondary_channels:
+    - "Direct non-NLC enterprise accounts (method-neutral Stage-Gate / Hybrid / Scrum / PRINCE2)"
+    - "Open-internet self-paced missions and global live cohorts"
+
+accreditation_hooks:
+  pmi_pdu_eligible: true
+  ipma_qh_eligible: true
+  note: "Actual PDU/QH claims depend on administering partner and cohort delivery log."
+
+learning_outcomes:
+  - "Audit a realistic gapped project baseline, separating recorded facts (provenance: user/inferred) from unrecorded assumptions (unknown, never green)."
+  - "Clear executable stage gates by reconciling Charter, WBS Code of Account, dependency networks (resolving unscheduled/indeterminate nodes), Stakeholder registers, and Risk budgets."
+  - "Author hybrid Work Package Contracts defining touch_grade vs. commit_grade authority, min_reports cadences, and acceptance criteria for AI Work Package Owner agents."
+  - "Detect, investigate, and remediate three core AI agent failure modes: silent stall, fabricated provenance/greenwashing, and Red-grade authority overreach."
+  - "Simulate schedule shocks via CPM/PDM, defend trade-offs in a high-pressure SteerCo review using Explainability Cards/ADRs, and route tolerance breaches through formal Change Requests."
+  - "Custom-bake an organizational stage-gate embedding via wowc live recompile and encode lessons learned as executable method rules rather than prose."
+
+schedule:
+  day_1:
+    theme: "Expose the Gaps, Clear Gate 1 & Govern Hybrid Teams"
+    contact_hours: 6.5
+    blocks:
+      - id: "D1-B1"
+        time: "09:00-10:15"
+        title: "Mission Briefing & Exposing Invented Green Lights"
+        delivery_mode: "lecture + live cockpit walkthrough + briefing"
+        world_events: ["T=0 baseline load", "Legacy all-green slide trap"]
+      - id: "D1-B2"
+        time: "10:30-12:15"
+        title: "Initiation & Planning Under Anti-Slop Gates"
+        delivery_mode: "team simulation lab"
+        world_events: ["Resolve unscheduled WP 2.4", "Gate 1 clearance"]
+      - id: "D1-B3"
+        time: "13:15-15:15"
+        title: "Hybrid Org, Contracts & Faulty AI WPO Lab (Part 1)"
+        delivery_mode: "hands-on lab + investigation"
+        world_events: ["Agent A silent stall", "Agent B fabricated provenance"]
+      - id: "D1-B4"
+        time: "15:30-17:00"
+        title: "Quality Gate 1 & Telemetry Diagnostic Debrief"
+        delivery_mode: "gate review + facilitated debrief"
+        world_events: ["Gate-refusal history review"]
+
+  day_2:
+    theme: "Survive Shocks, Stop an Overreaching Agent & Custom-Bake"
+    contact_hours: 6.5
+    blocks:
+      - id: "D2-B1"
+        time: "09:00-10:45"
+        title: "Time-Compressed Controlling Cycle (Shocks S1 & S2)"
+        delivery_mode: "team simulation + CPM/EVA lab"
+        world_events: ["Shock S1: Suzhou SiC slip", "Shock S2: Penang capacity wall"]
+      - id: "D2-B2"
+        time: "11:00-12:15"
+        title: "Faulty AI WPO Lab (Part 2): Red-Grade Overreach (Shock S3)"
+        delivery_mode: "incident response + ADR/CR lab"
+        world_events: ["Shock S3: Agent C EUR 210k PO blocked by G3"]
+      - id: "D2-B3"
+        time: "13:15-15:00"
+        title: "SteerCo Defense Under Fire (Shock S4)"
+        delivery_mode: "live role-played board defense"
+        world_events: ["Shock S4: OEM penalty & export-control split"]
+      - id: "D2-B4"
+        time: "15:15-16:15"
+        title: "Beat 2: Custom-Bake Your Stage-Gate Method"
+        delivery_mode: "live wowc compile demo + tailoring workshop"
+        world_events: ["Edit client embedding YAML & recompile"]
+      - id: "D2-B5"
+        time: "16:15-17:00"
+        title: "Quality Gate 2, Diagnostic Dossier & Transfer Plan"
+        delivery_mode: "assessment + closing"
+        world_events: ["Capability Dossier sign-off"]
+
+artifacts:
+  design:
+    ip_and_commercial_model: "design/IP_and_Commercial_Model.md"
+    simulator_runtime_spec: "design/WoW_Simulator_Runtime_Spec.md"
+  world_pack:
+    schema: "world-pack/world.yaml"
+    participant_briefing: "world-pack/Participant_Briefing_Pack.md"
+    facilitator_ground_truth: "world-pack/Hidden_Ground_Truth_and_Shocks.md"
+  curriculum:
+    day_1_instructor_guide: "curriculum/Day-1-Instructor-Guide.md"
+    day_2_instructor_guide: "curriculum/Day-2-Instructor-Guide.md"
+    participant_workbook: "curriculum/Participant_Workbook.md"
+    faulty_ai_wpo_lab_guide: "curriculum/Faulty_AI_WPO_Lab_Guide.md"
+    diagnostic_rubric: "curriculum/Diagnostic_Rubric_and_Scoring.md"
+  overlays:
+    nlc_apac: "overlays/nlc-apac/overlay.yaml"
+    nlc_apac_outline_pdf: "overlays/nlc-apac/Outline-WoW-PM-Flight-Simulator-2-Day.pdf"
+    nlc_apac_outline_html: "overlays/nlc-apac/Outline-WoW-PM-Flight-Simulator-2-Day.html"
+    nlc_apac_outline_md: "overlays/nlc-apac/Outline-WoW-PM-Flight-Simulator-2-Day.md"
+    open_web: "overlays/open-web/Open_Internet_Course_Blueprint.md"
+  slides:
+    overview_deck: "slides/01_Flight_Simulator_Overview_Slides.md"
+    beat2_deck: "slides/02_Beat2_Custom_Bake_Slides.md"
+
