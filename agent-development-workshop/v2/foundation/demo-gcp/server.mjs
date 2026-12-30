@@ -84,7 +84,7 @@ function sendJson(res, status, payload) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id, X-Demo-Token, Authorization",
+    "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id",
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   });
   res.end(JSON.stringify(payload));
@@ -110,7 +110,6 @@ function serveStatic(pathname, res) {
 export function createServer() {
   const tasks = new Map();
   const idempotencyMap = new Map(); // key: `${tenantId}:${idempotency_key}` -> { taskId, expiresAt }
-  const liveRateBuckets = new Map(); // key: tenantId -> timestamps[]
   const uploads = [];
   const auditLogs = [];
   const IDEMPOTENCY_TTL_MS = 60 * 60 * 1000;
@@ -122,16 +121,6 @@ export function createServer() {
     { name: "tool.verify_poem_rhythm", startMs: 3862, durationMs: 4, status: "PASS" },
     { name: "response.stream_end", startMs: 3868, durationMs: 342, status: "OK" },
   ];
-
-  function checkLiveRateLimit(tenantId) {
-    const maxPerMin = Math.max(1, Number(process.env.MAX_LIVE_CALLS_PER_MIN) || 10);
-    const cutoff = Date.now() - 60_000;
-    const recent = (liveRateBuckets.get(tenantId) || []).filter((ts) => ts > cutoff);
-    if (recent.length >= maxPerMin) return false;
-    recent.push(Date.now());
-    liveRateBuckets.set(tenantId, recent);
-    return true;
-  }
 
   function recordAudit({ actorUserId, tenantId, event, retrievalHitCount = null, toolName = null, sideEffect = null }) {
     auditLogs.unshift({
@@ -177,22 +166,10 @@ export function createServer() {
       res.writeHead(204, {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id, X-Demo-Token, Authorization",
+        "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id",
       });
       res.end();
       return;
-    }
-
-    // Optional token guard for live Cloud Run deployments with GEMINI_API_KEY
-    const requiredToken = process.env.DEMO_ACCESS_TOKEN;
-    if (requiredToken && pathname.startsWith("/api/")) {
-      const authHeader = String(req.headers.authorization || "");
-      const provided =
-        req.headers["x-demo-token"] ||
-        (authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "");
-      if (provided !== requiredToken) {
-        return sendJson(res, 401, { error: "UNAUTHORIZED", message: "Valid X-Demo-Token or Bearer token required." });
-      }
     }
 
     try {
@@ -268,9 +245,6 @@ export function createServer() {
           } else {
             groundedness = 86;
             metricCompliance = 90;
-          }
-          if (getDriverMode().live && !checkLiveRateLimit(tenantId)) {
-            return sendJson(res, 429, { error: "RATE_LIMITED", message: "Live Gemini rate limit exceeded for tenant." });
           }
           const live = await callGeminiWithFreshTimeout(
             `基于以下材料回答：${hits.map((h) => h.content).join("；")}\n问题：${query}`

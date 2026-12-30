@@ -1,7 +1,7 @@
 /**
  * Automated smoke & PR #3 regression test suite for the runnable GCP DemoHub (WOW-AF-201).
  * Starts createServer() on an ephemeral port and verifies all 6 demos, tenant isolation,
- * cache bypass semantics, chunked UTF-8 body decoding, intent keyword priority, auth guard,
+ * cache bypass semantics, chunked UTF-8 body decoding, intent keyword priority,
  * stalled-body timeout coverage, and live Demo 5B -> Demo 1 closed loop.
  */
 
@@ -209,18 +209,7 @@ try {
   assert.ok(d6Alpha.data.auditLogs.every((l) => l.tenant_id === "tenant-alpha"));
   assert.equal(d6Other.data.auditLogs.length, 0);
 
-  // PR #3 Comment 10: Optional DEMO_ACCESS_TOKEN guard
-  process.env.DEMO_ACCESS_TOKEN = "test-secret-token";
-  try {
-    const unauth = await jsonReq("/api/status");
-    assert.equal(unauth.status, 401);
-    const auth = await jsonReq("/api/status", { headers: { "X-Demo-Token": "test-secret-token" } });
-    assert.equal(auth.status, 200);
-  } finally {
-    delete process.env.DEMO_ACCESS_TOKEN;
-  }
-
-  console.log("DEMOHUB SMOKE TEST PASSED: all 6 demos, tenant isolation, cache bypass, chunked UTF-8, intent priority, auth guard & Demo 5B->1 loop OK.");
+  console.log("DEMOHUB SMOKE TEST PASSED: all 6 demos, tenant isolation, cache bypass, chunked UTF-8, intent priority & Demo 5B->1 loop OK.");
 } finally {
   server.close();
 }

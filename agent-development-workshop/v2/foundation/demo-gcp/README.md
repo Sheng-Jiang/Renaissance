@@ -21,17 +21,16 @@ node server.mjs
 
 ## Deploy to Google Cloud Run
 
-> **Security Note:** Never deploy `--allow-unauthenticated` with a paid `GEMINI_API_KEY` exposed. Use IAM auth (`--no-allow-unauthenticated` + `gcloud run services proxy`) or set `DEMO_ACCESS_TOKEN` for live deployments; reserve public unauthenticated URLs for **`MOCK · SANDBOX`** mode only.
+> **Security Note:** Never deploy `--allow-unauthenticated` with a paid `GEMINI_API_KEY` exposed. Use Cloud Run IAM (`--no-allow-unauthenticated` + `gcloud run services proxy`) for **`LIVE · GCP`** deployments, and reserve `--allow-unauthenticated` for **`MOCK · SANDBOX`** mode only.
 
 ```bash
 # 1. Build container image
 gcloud builds submit --tag REGION-docker.pkg.dev/PROJECT/wow-af-201/demohub:v2 .
 
-# 2A. LIVE · GCP mode (authenticated, with optional per-tenant rate limit)
+# 2A. LIVE · GCP mode (IAM-authenticated via Cloud Run)
 gcloud run deploy wow-af-201-demohub \
   --image REGION-docker.pkg.dev/PROJECT/wow-af-201/demohub:v2 \
-  --concurrency 80 --min-instances 1 --no-allow-unauthenticated \
-  --set-env-vars "MAX_LIVE_CALLS_PER_MIN=10,DEMO_ACCESS_TOKEN=<random-token>"
+  --concurrency 80 --min-instances 1 --no-allow-unauthenticated
 # Access privately from instructor laptop:
 gcloud run services proxy wow-af-201-demohub --port=8080
 
