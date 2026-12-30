@@ -244,5 +244,8 @@ artifacts:
   day_3_guide: "Day-3-Instructor-Guide.md"
   labs_and_gates: "Labs_and_Quality_Gates.md"
   overview_slides: "Slides_Overview_Marp.md"
+  day_1_slides: "Day-1-Slides_Marp.md"
+  day_2_slides: "Day-2-Slides_Marp.md"
+  day_3_slides: "Day-3-Slides_Marp.md"
   exam_bank: "assessment/exam_blueprint_and_sample_bank.yaml"
   validator_script: "assessment/validate_kit.py"

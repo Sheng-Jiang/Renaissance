@@ -60,13 +60,17 @@ agent-development-workshop/v2/foundation/
 ├── Course_Outline.md                          # Commercial outline (EN + 中文摘要)
 ├── Real_Production_Scars.md                   # Full catalog of 7 production scars & Stage 2 upgrades
 ├── Design_Rationale_and_Porting_Notes.md      # Why Poetry won, Demo 5 split, cut order, Node/Python split
-├── Demo_Playbook_GCP.md                       # Turnkey GCP instructor playbook for Demos 1–6 (Live/Mock)
+├── Demo_Playbook_GCP.md                       # 15-resource GCP SKU/cost spec + B.1–B.4 + Demos 1–6
+├── Day-1-Instructor-Guide.md                  # Minute-by-minute Day 1 run sheet (S1–S53, Demos 1–2)
+├── Day-2-Instructor-Guide.md                  # Minute-by-minute Day 2 run sheet (S1–S46, Demos 3–4)
+├── Day-3-Instructor-Guide.md                  # Minute-by-minute Day 3 run sheet (S1–S44, Demos 5–6)
 ├── Day-1-Slides_zh_Marp.md                    # Faithful 53-slide Chinese Marp port (GCP re-skinned)
 ├── Day-2-Slides_zh_Marp.md                    # Faithful 46-slide Chinese Marp port (GCP re-skinned)
 ├── Day-3-Slides_zh_Marp.md                    # Faithful 44-slide Chinese Marp port (GCP re-skinned, full M14)
 ├── Day-1-Slides_Marp.md                       # Concise English companion deck: M01–M04 + Demos 1–2
 ├── Day-2-Slides_Marp.md                       # Concise English companion deck: M05–M09 + Demos 3–4
 ├── Day-3-Slides_Marp.md                       # Concise English companion deck: M10–M14 + Demos 5–6
+├── demo-gcp/                                  # Runnable zero-dep GCP DemoHub + 6 CLI scripts + Dockerfile
 └── assessment/
     ├── foundation_exam_bank.yaml              # 20 items (100 pts, 5:2:3 types, 6:3:1 Intermediate) + 2 spares
     └── validate_foundation.py                 # Executable validator (coverage, ratios, links, confidentiality)

@@ -47,6 +47,9 @@ agent-development-workshop/v2/architect/
 ├── Day-3-Instructor-Guide.md                        # Minute-by-minute Day 3 guide (Sections 4 & 5 — 37%)
 ├── Labs_and_Quality_Gates.md                        # Specs for Labs 1–6 + 8 named reasoning-error rubrics
 ├── Slides_Overview_Marp.md                          # Marp kickoff & architecture spine slide deck
+├── Day-1-Slides_Marp.md                             # Full Day 1 Marp deck (Sections 1 & 2, EP01, Gate 1)
+├── Day-2-Slides_Marp.md                             # Full Day 2 Marp deck (Section 3, Labs 3–4, Gate 2)
+├── Day-3-Slides_Marp.md                             # Full Day 3 Marp deck (Sections 4 & 5, Labs 5–6, Gate 3)
 └── assessment/
     ├── exam_blueprint_and_sample_bank.yaml          # Section/tool traceability + calibrated scenario items
     └── validate_kit.py                              # Executable validator (coverage, provenance & v0.2 rules)

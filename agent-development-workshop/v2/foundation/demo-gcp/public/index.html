@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>声律华章 · Google Cloud DemoHub (WOW-AF-201)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hub-banner">
+    <div>
+      <h1>声律华章 · Google Cloud 教学演示中心</h1>
+      <p>WOW-AF-201 Agent Foundation · 6 个串联演示 · 7 个真实生产踩坑 · Live / Mock 双驱动引擎</p>
+    </div>
+    <div id="modeBadge" class="status-badge">
+      <span class="dot"></span>
+      <span id="modeText">检测中...</span>
+    </div>
+  </header>
+
+  <nav class="nav-grid" id="navGrid">
+    <button class="nav-card active" data-tab="demo1">
+      <div class="card-top"><span>Day 1 上午</span><span>Demo 1</span></div>
+      <div class="card-title">Workflow Builder + RAG</div>
+      <div class="card-sub">有/无 RAG 与静默 0 行拦截</div>
+    </button>
+    <button class="nav-card" data-tab="demo2">
+      <div class="card-top"><span>Day 1 下午</span><span>Demo 2</span></div>
+      <div class="card-title">ADK 智能体与确定性裁判</div>
+      <div class="card-sub">3 工具闭环与 ReAct 轨迹</div>
+    </button>
+    <button class="nav-card" data-tab="demo3">
+      <div class="card-top"><span>Day 2 上午</span><span>Demo 3</span></div>
+      <div class="card-title">Cloud Run + 异步削峰</div>
+      <div class="card-sub">HTTP 202 / 幂等 / DLQ</div>
+    </button>
+    <button class="nav-card" data-tab="demo4">
+      <div class="card-top"><span>Day 2 下午</span><span>Demo 4</span></div>
+      <div class="card-title">三层向量检索与预过滤</div>
+      <div class="card-sub">Redis 1.8ms + 召回率对比</div>
+    </button>
+    <button class="nav-card" data-tab="demo5">
+      <div class="card-top"><span>Day 3 上午</span><span>Demo 5</span></div>
+      <div class="card-title">看图赋诗 + 古籍入库闭环</div>
+      <div class="card-sub">Model Armor + 4 指标 OCR</div>
+    </button>
+    <button class="nav-card" data-tab="demo6">
+      <div class="card-top"><span>Day 3 下午</span><span>Demo 6</span></div>
+      <div class="card-title">安全治理与可观测性</div>
+      <div class="card-sub">Secret Manager + OTel 瀑布图</div>
+    </button>
+  </nav>
+
+  <main id="panelHost" class="panel-host"></main>
+
+  <footer class="hub-footer">
+    <span>参考语料：978 条古典诗词（白居易原始占比 0.57% → 平衡至 ~12%）</span>
+    <span><a href="/healthz" target="_blank">/healthz</a> · <a href="/readyz" target="_blank">/readyz</a> · <a href="/readyz?simulate_missing_table=1" target="_blank">/readyz (SCAR-5A 模拟缺表)</a></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
