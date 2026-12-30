@@ -34,7 +34,7 @@ One agent hits two walls: the **context window** (it can't hold a big task) and 
 
 ## 9:20–10:00 · ClawSwarm: orchestration patterns
 
-Source: [module-6 / Day-4 ClawSwarm](../module-6/Day-4-Multi-Agent-Iteration/01_ClawSwarm_Deep_Dive_Slides.md).
+Source: [module-6 / Day-4 ClawSwarm](../../module-6/Day-4-Multi-Agent-Iteration/01_ClawSwarm_Deep_Dive_Slides.md).
 
 The canonical roles in a **Planner → Coder → Reviewer** workflow:
 - **Planner** (a stronger model) — breaks the goal into a DAG of tasks.
@@ -52,7 +52,7 @@ Where humans fit: **we set goals and define boundaries.** The rest loops autonom
 
 ## 10:00–11:30 · Lab A — Two-agent ClawSwarm
 
-Guide: [ClawSwarm Guide](../module-6/Day-4-Multi-Agent-Iteration/02_ClawSwarm_Guide.md).
+Guide: [ClawSwarm Guide](../../module-6/Day-4-Multi-Agent-Iteration/02_ClawSwarm_Guide.md).
 
 Each learner spins up a **2-agent cluster** (e.g., Researcher + Engineer) that exchange **JSON-structured payloads** (via Docker Compose) to complete a task they brought from homework.
 
@@ -66,7 +66,7 @@ Minimum bar: the two agents pass at least one message each way and jointly produ
 
 ## 11:45–12:30 · OpenClaw: navigating enterprise scale
 
-Source: [module-8 / Day-2 OpenClaw](../module-8/Day-2-OpenClaw-Deep-Dive/01_OpenClaw_Slides.md).
+Source: [module-8 / Day-2 OpenClaw](../../module-8/Day-2-OpenClaw-Deep-Dive/01_OpenClaw_Slides.md).
 
 The jump from your 2-agent toy to a **430K+ line monorepo** (CLI · Gateway · Agent Runtime · Plugin System · Infrastructure). The mindset shift:
 - You **can't** read every file.
@@ -79,7 +79,7 @@ The method: start from the edges (a CLI command), follow the data (what happens 
 
 ## 13:30–14:15 · Lab B — Architecture treasure hunt
 
-Guide: [Codebase Navigation Guide](../module-8/Day-2-OpenClaw-Deep-Dive/02_Codebase_Navigation_Guide.md).
+Guide: [Codebase Navigation Guide](../../module-8/Day-2-OpenClaw-Deep-Dive/02_Codebase_Navigation_Guide.md).
 
 Learners trace **3 critical paths** inward through the OpenClaw monorepo (e.g., "a user message from CLI to tool execution") and write a short architecture finding. This is the same loop they built on Day 1 — now they recognize it at 100x scale. The recognition *is* the deliverable.
 
@@ -89,7 +89,7 @@ Learners trace **3 critical paths** inward through the OpenClaw monorepo (e.g., 
 
 ## 14:15–15:00 · Agent governance & ops
 
-Sources: [module-2 / Day-5 Governance Lab](../module-2/Day-5-Governance-Lab/01_Governance_Lab_Slides.md) · [module-8 / Day-3 Security Audit (LLM threat modeling)](../module-8/Day-3-Security-Audit/01_Security_Audit_Slides.md).
+Sources: [module-2 / Day-5 Governance Lab](../../module-2/Day-5-Governance-Lab/01_Governance_Lab_Slides.md) · [module-8 / Day-3 Security Audit (LLM threat modeling)](../../module-8/Day-3-Security-Audit/01_Security_Audit_Slides.md).
 
 Before an agent meets real users, walk the **pre-flight checklist** — synthesize everything from the three days:
 
@@ -125,9 +125,9 @@ Graded pass / revise against the governance checklist. This is the capstone Qual
 ## 16:15–16:30 · Close + paths forward
 
 Tie the ladder together: they built **Nanobot**, secured it into **NanoClaw**, scaled it toward **ClawSwarm**, and navigated **OpenClaw**. Point onward:
-- Deepen orchestration with the full ClawSwarm/hackathon track ([module-6](../module-6/)).
-- Production reliability — SLOs, chaos, observability, incident response ([module-5](../module-5/)).
-- Enterprise security & threat modeling ([module-8 / Day-3](../module-8/Day-3-Security-Audit/01_Security_Audit_Slides.md)).
+- Deepen orchestration with the full ClawSwarm/hackathon track ([module-6](../../module-6/)).
+- Production reliability — SLOs, chaos, observability, incident response ([module-5](../../module-5/)).
+- Enterprise security & threat modeling ([module-8 / Day-3](../../module-8/Day-3-Security-Audit/01_Security_Audit_Slides.md)).
 
 ### Instructor notes
 - Lab A is the day's biggest risk for time overrun — keep the 2-agent bar firm; the 3rd role is stretch only.

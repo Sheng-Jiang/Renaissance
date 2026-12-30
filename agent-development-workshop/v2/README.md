@@ -8,12 +8,12 @@ Move beyond toy agent loops and framework tours. In three intensive days, experi
 
 ## Why `v2` Replaces the `v1` OpenClaw Ladder
 
-The June 2026 `v1` workshop in the parent directory (`Nanobot → NanoClaw → ClawSwarm → OpenClaw`) taught how to wire an agent `while` loop from scratch. By late 2026, two industry shifts made that framing obsolete—and created a much higher-value target (documented in [FDE_Relevance_Deep_Research_Dec2026.md](../../Background/FDE_Relevance_Deep_Research_Dec2026.md)):
+The June 2026 `v1` workshop in [`../v1/`](../v1/README.md) (`Nanobot → NanoClaw → ClawSwarm → OpenClaw`) taught how to wire an agent `while` loop from scratch. By late 2026, two industry shifts made that framing obsolete—and created a much higher-value target (documented in [FDE_Relevance_Deep_Research_Dec2026.md](../../Background/FDE_Relevance_Deep_Research_Dec2026.md)):
 
 1. **Coding agents commoditized boilerplate loops, exposing the Harness & Deployment Wall:** Roughly 80% of enterprise agent failures now stem from context rot, missing evaluation sensors, identity/permission leaks, and "integration amnesia" (driving Gartner's forecast that 70% of vendor-FDE builds will be abandoned by 2028).
 2. **Google Cloud codified the production stack ([professional_agentic_architect_exam_guide_english.pdf](../../Background/professional_agentic_architect_exam_guide_english.pdf)):** Only **13%** of the *Professional Agentic Architect* exam covers low-code/prompting tools; **87%** tests coding-agent harnesses (`Antigravity` skills, plugins, hooks, rules, subagents), custom `ADK` / `MCP` / `A2A` orchestration, `Agent Registry` / `Skill Registry` reuse, continuous `evalset` / drift troubleshooting, and `Agent Identity` / `Principal Access Boundary (PAB)` / `Model Armor` / `HITL` governance.
 
-| Dimension | `v1` Workshop (June 2026 — Parent Folder) | `v2` Agentic Architect (Dec 2026 — This Folder) |
+| Dimension | `v1` Workshop (June 2026 — `../v1/`) | `v2` Agentic Architect (Dec 2026 — This Folder) |
 | :--- | :--- | :--- |
 | **Target Buyer** | Western developer bootcamp (no channel) | Enterprise architecture/platform pods, cloud/telco certification channels, internal FDE v2.0 teams |
 | **Technical Spine** | `Nanobot → NanoClaw → ClawSwarm → OpenClaw` | **Google Cloud Agentic Stack** (`Antigravity`, `ADK`, `MCP`/`A2A`, `Agent/Skill Registry`, `Cloud Run`/`Agent Runtime`, `PAB`, `Model Armor`) |

@@ -85,6 +85,6 @@ wow-flight-simulator/
 
 ## Relationship to Other Folders in This Repo
 
-- `module-1/` through `module-8/` and `agent-development-workshop/` are **legacy quarry material** preserved untouched.
+- `module-1/` through `module-8/` and `agent-development-workshop/v1/` are **legacy quarry material** preserved untouched; [`agent-development-workshop/v2/`](../agent-development-workshop/v2/README.md) is the 3-day technical sister track.
 - `courseware-kit-schema-v0.2.md` informed this kit's semantic versioning (`r1.0.0`), independent runtime compatibility pinning, single-source manifest (`course.yaml`), and diagnostic grading tradition—without imposing legacy China Mobile Class B forms.
 

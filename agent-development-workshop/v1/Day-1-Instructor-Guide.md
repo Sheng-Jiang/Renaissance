@@ -42,7 +42,7 @@ Checklist projected on screen, learners work through it; helpers float:
 
 ## 9:45–10:45 · Agent anatomy: the loop
 
-Source slides: [module-1 / Day-3 Agent Architecture](../module-1/Day-3-Agent-Architecture/01_Agent_Architecture_Slides.md).
+Source slides: [module-1 / Day-3 Agent Architecture](../../module-1/Day-3-Agent-Architecture/01_Agent_Architecture_Slides.md).
 
 Three properties that make something an *agent*, not an assistant:
 - **Autonomy** — acts without step-by-step human prompting.
@@ -67,7 +67,7 @@ Have learners point to where each arrow lives in the Nanobot source. The payoff:
 
 ## 11:00–12:00 · Lab A — Read & run Nanobot
 
-Guide: [Nanobot Deep Dive](../module-1/Day-3-Agent-Architecture/02_Exercise_Nanobot_Deep_Dive.md).
+Guide: [Nanobot Deep Dive](../../module-1/Day-3-Agent-Architecture/02_Exercise_Nanobot_Deep_Dive.md).
 
 Pairs work through:
 1. Run Nanobot; give it a small task (e.g., "create a file and write a haiku in it"). Watch the loop in the logs.
@@ -82,7 +82,7 @@ Pairs work through:
 
 ## 13:00–13:30 · Prompt structure for agents
 
-Source: [module-2 / Day-1 Prompt Engineering](../module-2/Day-1-Prompt-Engineering/01_Prompt_Engineering_Slides.md).
+Source: [module-2 / Day-1 Prompt Engineering](../../module-2/Day-1-Prompt-Engineering/01_Prompt_Engineering_Slides.md).
 
 Agents live or die on their system prompt. Teach the layered structure they'll reuse all week:
 **Context · Task · Constraints · Output format · Verification hooks.**
@@ -93,7 +93,7 @@ Emphasize the last one. A verification hook ("after editing, run the test and re
 
 ## 13:30–15:30 · Lab B — Extend Nanobot with a custom skill
 
-Guide: [Extend Nanobot](../module-1/Day-3-Agent-Architecture/03_Exercise_Extend_Nanobot.md).
+Guide: [Extend Nanobot](../../module-1/Day-3-Agent-Architecture/03_Exercise_Extend_Nanobot.md).
 
 Each learner adds **one** new skill to their agent. Offer a menu so the mixed cohort self-levels:
 - **Starter:** a "word/line counter" or "current time/date" tool.
@@ -118,7 +118,7 @@ Each learner demos their skill to a partner, then reads the partner's skill code
 
 **Homework:**
 - One paragraph: "What is my agent *not* allowed to do, and what stops it?" (Primes Day 2 security.)
-- Skim the [Bug Safari slides](../module-2/Day-2-AI-Bug-Safari/01_Bug_Safari_Slides.md) — come ready to break things.
+- Skim the [Bug Safari slides](../../module-2/Day-2-AI-Bug-Safari/01_Bug_Safari_Slides.md) — come ready to break things.
 
 ### Instructor notes
 - The on-ramp is the highest-leverage block; protect it. A cohort that's all set up by 9:45 finishes Day 1 strong.

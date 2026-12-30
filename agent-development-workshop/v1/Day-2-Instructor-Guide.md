@@ -36,7 +36,7 @@ Verify Docker Desktop is running for everyone now, before it matters at 14:30.
 
 ## 9:20–10:00 · The tool-selection problem
 
-Source: [module-2 / Day-4 Advanced Agents](../module-2/Day-4-Advanced-Agents/01_Advanced_Agents_Slides.md).
+Source: [module-2 / Day-4 Advanced Agents](../../module-2/Day-4-Advanced-Agents/01_Advanced_Agents_Slides.md).
 
 The central question of a capable agent: **with many tools available, how does it pick the right one?** It relies on three things:
 - **System-prompt guidance** — when to reach for what.
@@ -49,7 +49,7 @@ The failure mode: vague descriptions → the LLM hallucinates arguments or picks
 
 ## 10:00–11:00 · Lab A — Multi-tool agent
 
-Guide: [Multi-Tool Sprint](../module-2/Day-4-Advanced-Agents/02_Sprint_Multi_Tool.md).
+Guide: [Multi-Tool Sprint](../../module-2/Day-4-Advanced-Agents/02_Sprint_Multi_Tool.md).
 
 Each learner extends their Day-1 agent to **at least 3 distinct tools**, including one real external integration (mandatory: a **GitHub API** tool — list issues, read a file, or open an issue). Suggested trio: GitHub client + a web/text fetcher + a local file tool.
 
@@ -61,7 +61,7 @@ The teaching target isn't "3 tools exist" — it's that the agent **routes** amo
 
 ## 11:15–12:00 & 13:00–13:45 · Memory architectures + Lab B
 
-Source: [module-2 / Day-4 Advanced Agents](../module-2/Day-4-Advanced-Agents/01_Advanced_Agents_Slides.md) · Guide: [Memory Sprint](../module-2/Day-4-Advanced-Agents/03_Sprint_Memory_System.md).
+Source: [module-2 / Day-4 Advanced Agents](../../module-2/Day-4-Advanced-Agents/01_Advanced_Agents_Slides.md) · Guide: [Memory Sprint](../../module-2/Day-4-Advanced-Agents/03_Sprint_Memory_System.md).
 
 Move the cohort from a flat chat log to **three kinds of memory**:
 - **Short-term** — the current conversation/context window.
@@ -76,19 +76,19 @@ Move the cohort from a flat chat log to **three kinds of memory**:
 
 ## 13:45–14:30 · AI Bug Safari: how agents fail
 
-Source: [module-2 / Day-2 AI Bug Safari](../module-2/Day-2-AI-Bug-Safari/01_Bug_Safari_Slides.md).
+Source: [module-2 / Day-2 AI Bug Safari](../../module-2/Day-2-AI-Bug-Safari/01_Bug_Safari_Slides.md).
 
 Two failure classes every agent builder must internalize:
 - **Confident hallucination** — invented APIs, plausible-but-wrong code, fabricated file paths, delivered with total confidence.
 - **Stale knowledge** — yesterday's correct answer against today's changed API.
 
-Quick exercise: learners deliberately prompt their agent into a hallucination, log it, and note what *verification hook* would have caught it. This is the [Review Workflows](../module-2/Day-3-Review-Workflows/01_Review_Workflows_Slides.md) habit in miniature: never trust agent output you haven't gated.
+Quick exercise: learners deliberately prompt their agent into a hallucination, log it, and note what *verification hook* would have caught it. This is the [Review Workflows](../../module-2/Day-3-Review-Workflows/01_Review_Workflows_Slides.md) habit in miniature: never trust agent output you haven't gated.
 
 ---
 
 ## 14:30–15:45 · Lab C — NanoClaw security & red-team
 
-Source slides: [module-4 / Day-4 Agent Security](../module-4/Day-4-Agent-Security-NanoClaw/01_Agent_Security_Slides.md) · Lab: [Security Lab](../module-4/Day-4-Agent-Security-NanoClaw/02_Security_Lab.md).
+Source slides: [module-4 / Day-4 Agent Security](../../module-4/Day-4-Agent-Security-NanoClaw/01_Agent_Security_Slides.md) · Lab: [Security Lab](../../module-4/Day-4-Agent-Security-NanoClaw/02_Security_Lab.md).
 
 The pivot from capability to safety. The framing line: **you cannot trust the LLM's reasoning to be secure — you trust the sandbox it runs in.**
 
@@ -108,7 +108,7 @@ Lab, in pairs:
 
 ## 15:45–16:15 · Security audit write-up
 
-Each learner produces a short **Security Analysis**: trust boundaries of their agent, attacks attempted, what held, what didn't, and one concrete hardening recommendation. This artifact is the Day-2 verification deliverable. (Template pattern: [Security Audit](../module-8/Day-3-Security-Audit/02_Security_Audit_Template.md).)
+Each learner produces a short **Security Analysis**: trust boundaries of their agent, attacks attempted, what held, what didn't, and one concrete hardening recommendation. This artifact is the Day-2 verification deliverable. (Template pattern: [Security Audit](../../module-8/Day-3-Security-Audit/02_Security_Audit_Template.md).)
 
 ---
 
@@ -117,7 +117,7 @@ Each learner produces a short **Security Analysis**: trust boundaries of their a
 **Gate (pass / revise):** Demo an agent with ≥3 routed tools and persistent memory, then show the red-team result + written audit. Memory must survive a restart; the audit must name at least one real trust boundary.
 
 **Homework:**
-- Skim the [ClawSwarm slides](../module-6/Day-4-Multi-Agent-Iteration/01_ClawSwarm_Deep_Dive_Slides.md). Think: which of tomorrow's roles (Planner / Coder / Reviewer) would your agent play best?
+- Skim the [ClawSwarm slides](../../module-6/Day-4-Multi-Agent-Iteration/01_ClawSwarm_Deep_Dive_Slides.md). Think: which of tomorrow's roles (Planner / Coder / Reviewer) would your agent play best?
 - Bring a non-trivial task you'd want a *team* of agents to complete.
 
 ### Instructor notes
