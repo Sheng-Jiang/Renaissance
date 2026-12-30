@@ -4,8 +4,11 @@ Welcome to the courseware repository for the Renaissance Developer Academy.
 
 This repository houses the lesson plans, slide decks, exercise guides, and project templates for the program. The curriculum is designed to transform mid-level engineers into forward-deployed polymath builders who own the outcome, communicate with precision, and ship high-quality, AI-augmented software rapidly.
 
-> **Active 2027 Flagship Program — [`/wow-flight-simulator`](wow-flight-simulator/README.md) (`WOW-FS-101`, `r1.0.0`)**  
-> Our active next-generation courseware kit: a **2-day (and 4 × 3h global online) governed human–AI PM simulation** built on the `WoW` method compiler (`Project HELIOS-APAC`), targeting European MNCs in China & Southeast Asia (NLC revenue-share overlay) plus direct and open-internet commercialization. `module-1` through `module-8` and `agent-development-workshop/` below are preserved untouched as legacy content quarry.
+> **Active 2027 Flagship Programs**
+> - **Layer 3 (PM, PMO & Hybrid Delivery Governance) — [`/wow-flight-simulator`](wow-flight-simulator/README.md) (`WOW-FS-101`, `r1.0.0`):** 2-day (and 4 × 3h global online) governed human–AI PM simulation built on the `WoW` method compiler (`Project HELIOS-APAC`), targeting European MNCs in China & Southeast Asia (NLC revenue-share overlay) plus direct and open-internet commercialization.
+> - **Layer 2 & 1 (Technical / Cloud Agentic Architecture) — [`/agent-development-workshop/agentic-architect-r2`](agent-development-workshop/agentic-architect-r2/README.md) (`WOW-AA-301`, `r2.0.0`):** 3-day hands-on *Agentic Architect & Harness Engineering* intensive aligned 100% to Google Cloud's *Professional Agentic Architect* exam guide ([Background research](Background/FDE_Relevance_Deep_Research_Dec2026.md)).
+>
+> *`module-1` through `module-8` and the `v1` OpenClaw files in `agent-development-workshop/` are preserved untouched as legacy content quarry.*
 
 ## Course Structure
 

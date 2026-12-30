@@ -1,0 +1,247 @@
+sku: WOW-AA-301
+title: "Agentic Architect & Harness Engineering Intensive"
+subtitle: "Designing, Evaluating, and Governing Production Agent Systems on Google Cloud"
+version: "r2.0.0"
+release_date: "2026-12-30"
+
+# Per courseware-kit-schema-v0.2.md §3: tool/platform layer versions move independently of the pedagogical spine
+tool_layer:
+  profile_id: "gcp-agentic-2026.12"
+  benchmark_spec: "../../Background/professional_agentic_architect_exam_guide_english.pdf"
+  alternate_profiles_supported:
+    - id: "enterprise-multicloud-domestic"
+      note: "Swaps GCP-managed services for self-hosted ADK/LangGraph, Cloud-agnostic K8s, OpenAI-compatible Qwen/DeepSeek gateway, pgvector RLS, and domestic GRC/standards refs while preserving all 6 labs and Quality Gates."
+
+ip_ownership:
+  course_design_and_labs: "proprietary_ours"
+  reference_architecture: "proprietary_ours"
+  exam_trademark_notice: "Google Cloud, Antigravity, Vertex AI, and ADK are trademarks of Google LLC. Independent practitioner curriculum aligned to the published exam guide."
+
+format:
+  duration_days: 3
+  contact_hours: 19.5
+  level: "advanced" # Maps to 高级 (6:2:2 Easy:Medium:Hard ratio in courseware-kit-schema-v0.2.md Appendix A.2)
+  cohort_size: "12-24 engineers / architects"
+  languages_supported: ["en", "zh-CHS"]
+
+target_audience:
+  - "Internal Forward Deployed Engineers (FDE v2.0) and Platform Engineers building enterprise agent Reuse Layers"
+  - "Cloud, Solutions, and Application Architects preparing for the Google Cloud Certified Professional Agentic Architect exam"
+  - "Tech Leads and AI Security/Governance Engineers responsible for moving multi-agent systems out of PoC purgatory into production"
+
+prerequisites:
+  - "Proficiency in Python or TypeScript/Node.js and Git/CI workflows"
+  - "Working familiarity with cloud containers/serverless (Cloud Run or Kubernetes) and REST/OAuth 2.0 fundamentals"
+  - "Baseline familiarity with LLM APIs (prompting alone is assumed, not taught at length)"
+
+learning_outcomes:
+  - "Decide rigorously between low-code state workflows (Gemini Enterprise Workflow Builder / CX Agent Studio) and custom code architectures using unit-economics, latency, and governance criteria."
+  - "Engineer enterprise coding-agent harnesses in Antigravity and Claude Code—combining sandboxed execution, MCP servers, progressive-disclosure SKILL.md packs, deterministic hooks, rules, subagents, and Agents CLI."
+  - "Architect custom agents in ADK with managed sessions/Memory Bank, model-tier routing (LLM vs. SLM, OSS vs. SaaS), tenant-isolated RAG/reranking, and reusable Agent/Skill Registries."
+  - "Orchestrate sequential, parallel, and graph multi-agent workflows across MCP and Agent2Agent (A2A) protocols with scoped Agent Identity."
+  - "Build continuous evaluation sensors (golden datasets, ADK evalset, Gen AI evaluation service, custom autoraters) and diagnose live production drift, reasoning loops, and latency bottlenecks."
+  - "Enforce outside-model security and governance using OAuth 2.0 tool auth, Principal Access Boundary (PAB) policies, Agent Gateway, Model Armor, Sensitive Data Protection, and deterministic HITL interrupts."
+
+# Complete 11-section exam traceability matrix
+exam_alignment:
+  - section: "1.1"
+    title: "Configuring agentic workflows and behavior using low-code tools"
+    weight_group: "Section 1 (~13%)"
+    taught_in_blocks: ["D1-B1"]
+    labs: []
+  - section: "1.2"
+    title: "Connecting enterprise data to Gemini Enterprise"
+    weight_group: "Section 1 (~13%)"
+    taught_in_blocks: ["D1-B2"]
+    labs: ["LAB-1A"]
+  - section: "2.1"
+    title: "Using coding agents effectively"
+    weight_group: "Section 2 (~17%)"
+    taught_in_blocks: ["D1-B3"]
+    labs: ["LAB-1B"]
+  - section: "2.2"
+    title: "Customizing coding agents for enterprise workflows"
+    weight_group: "Section 2 (~17%)"
+    taught_in_blocks: ["D1-B4"]
+    labs: ["LAB-2"]
+  - section: "3.1"
+    title: "Designing and building agentic workflows in code"
+    weight_group: "Section 3 (~33%)"
+    taught_in_blocks: ["D2-B1", "D2-B2"]
+    labs: ["LAB-3"]
+  - section: "3.2"
+    title: "Integrating enterprise domain knowledge"
+    weight_group: "Section 3 (~33%)"
+    taught_in_blocks: ["D2-B3"]
+    labs: ["LAB-3", "LAB-4"]
+  - section: "3.3"
+    title: "Orchestrating and coordinating agentic workflows"
+    weight_group: "Section 3 (~33%)"
+    taught_in_blocks: ["D2-B4"]
+    labs: ["LAB-4"]
+  - section: "4.1"
+    title: "Evaluating agents in development and in production"
+    weight_group: "Section 4 (~22%)"
+    taught_in_blocks: ["D3-B1"]
+    labs: ["LAB-5"]
+  - section: "4.2"
+    title: "Deploying and scaling production workloads"
+    weight_group: "Section 4 (~22%)"
+    taught_in_blocks: ["D3-B2"]
+    labs: ["LAB-5"]
+  - section: "5.1"
+    title: "Configuring agent security and governance"
+    weight_group: "Section 5 (~15%)"
+    taught_in_blocks: ["D3-B3"]
+    labs: ["LAB-6"]
+  - section: "5.2"
+    title: "Implementing secure agent behavior and execution"
+    weight_group: "Section 5 (~15%)"
+    taught_in_blocks: ["D3-B4"]
+    labs: ["LAB-6"]
+
+# All 28 tools from page 4 of professional_agentic_architect_exam_guide_english.pdf
+in_scope_tools_coverage:
+  - tool: "Agent Development Kit (ADK)"
+    blocks: ["D2-B1", "D2-B2", "D3-B1"]
+  - tool: "Agent Gateway"
+    blocks: ["D3-B3", "D3-B4"]
+  - tool: "Agent Identity"
+    blocks: ["D2-B3", "D2-B4", "D3-B3"]
+  - tool: "Agent Registry"
+    blocks: ["D2-B3", "D2-B4", "D3-B3"]
+  - tool: "Agent Retrieval and Vector Search"
+    blocks: ["D2-B3"]
+  - tool: "Agent Runtime"
+    blocks: ["D2-B4", "D3-B2"]
+  - tool: "Agent Search"
+    blocks: ["D1-B2"]
+  - tool: "Agentic protocols (A2A and MCP)"
+    blocks: ["D1-B3", "D2-B3", "D2-B4"]
+  - tool: "Agents CLI in Agent Platform"
+    blocks: ["D1-B4", "D2-B2"]
+  - tool: "Antigravity (CLI, SDK, App)"
+    blocks: ["D1-B3", "D1-B4"]
+  - tool: "BigQuery"
+    blocks: ["D2-B3", "D3-B1"]
+  - tool: "Cloud Run"
+    blocks: ["D3-B2"]
+  - tool: "Cloud SQL"
+    blocks: ["D2-B2", "D2-B3"]
+  - tool: "Cloud Storage"
+    blocks: ["D1-B2", "D2-B3"]
+  - tool: "Firestore"
+    blocks: ["D2-B2"]
+  - tool: "Gemini Enterprise"
+    blocks: ["D1-B1", "D1-B2"]
+  - tool: "Gemini LLMs"
+    blocks: ["D1-B1", "D2-B1"]
+  - tool: "Gen AI evaluation service"
+    blocks: ["D3-B1"]
+  - tool: "Google Cloud Observability (Cloud Logging and Cloud Trace)"
+    blocks: ["D3-B2"]
+  - tool: "Google Kubernetes Engine (GKE)"
+    blocks: ["D1-B3", "D3-B2"]
+  - tool: "Memorystore for Redis"
+    blocks: ["D2-B2"]
+  - tool: "Model Armor"
+    blocks: ["D3-B3", "D3-B4"]
+  - tool: "Model Context Protocol (MCP) servers"
+    blocks: ["D1-B3", "D2-B3"]
+  - tool: "Model Garden"
+    blocks: ["D2-B1"]
+  - tool: "RAG Engine"
+    blocks: ["D2-B3"]
+  - tool: "Sensitive Data Protection"
+    blocks: ["D3-B4"]
+  - tool: "Skill Registry"
+    blocks: ["D1-B4", "D2-B2"]
+  - tool: "Workflow Builder"
+    blocks: ["D1-B1"]
+
+schedule:
+  day_1:
+    theme: "Triage, Context Engineering & Coding-Agent Harnesses (Exam Sections 1 & 2 — 30%)"
+    contact_hours: 6.5
+    blocks:
+      - id: "D1-B1"
+        time: "09:00-10:30"
+        title: "Agentic Triage & State-Based Low-Code Workflows"
+        delivery_mode: "lecture + live build"
+        exam_sections: ["1.1"]
+      - id: "D1-B2"
+        time: "10:45-12:00"
+        title: "Enterprise Grounding & Multimodal Ingestion in Gemini Enterprise"
+        delivery_mode: "guided lab (LAB-1A)"
+        exam_sections: ["1.2"]
+      - id: "D1-B3"
+        time: "13:00-14:45"
+        title: "Sandboxed Coding Agents, MCP & Vulnerability Patching"
+        delivery_mode: "lecture + hands-on lab (LAB-1B)"
+        exam_sections: ["2.1"]
+      - id: "D1-B4"
+        time: "15:00-17:00"
+        title: "Harness Engineering in Antigravity: Skills, Hooks, Subagents & Quality Gate 1"
+        delivery_mode: "hands-on lab (LAB-2) + Quality Gate 1"
+        exam_sections: ["2.2"]
+
+  day_2:
+    theme: "Custom ADK Architecture, Domain RAG & Multi-Agent Protocols (Exam Section 3 — 33%)"
+    contact_hours: 6.5
+    blocks:
+      - id: "D2-B1"
+        time: "09:00-10:15"
+        title: "Model Economics & Architecture Selection (LLM vs. SLM, OSS vs. SaaS)"
+        delivery_mode: "lecture + trade-off matrix"
+        exam_sections: ["3.1"]
+      - id: "D2-B2"
+        time: "10:30-12:15"
+        title: "Building Stateful ADK Agents: Sessions, Memory Bank & Skill Registry"
+        delivery_mode: "hands-on lab (LAB-3)"
+        exam_sections: ["3.1"]
+      - id: "D2-B3"
+        time: "13:15-15:00"
+        title: "Enterprise RAG, Reranking, Agent Identity & Custom MCP Layers"
+        delivery_mode: "lecture + hands-on lab (LAB-3/4)"
+        exam_sections: ["3.2"]
+      - id: "D2-B4"
+        time: "15:15-17:00"
+        title: "Multi-Agent Orchestration (MCP + A2A) & Quality Gate 2"
+        delivery_mode: "hands-on lab (LAB-4) + Quality Gate 2"
+        exam_sections: ["3.3"]
+
+  day_3:
+    theme: "Continuous Evaluation, Drift Ops & Principal Access Boundaries (Exam Sections 4 & 5 — 37%)"
+    contact_hours: 6.5
+    blocks:
+      - id: "D3-B1"
+        time: "09:00-10:45"
+        title: "Evaluation Sensors: Golden Datasets, ADK Evalset & Autoraters"
+        delivery_mode: "lecture + CI gate lab (LAB-5A)"
+        exam_sections: ["4.1"]
+      - id: "D3-B2"
+        time: "11:00-12:30"
+        title: "Runtime Deployment & Production Scar Safari (Drift, Loops & Latency)"
+        delivery_mode: "troubleshooting lab (LAB-5B)"
+        exam_sections: ["4.2"]
+      - id: "D3-B3"
+        time: "13:30-15:00"
+        title: "Agent Identity, Principal Access Boundaries (PAB) & Agent Gateway"
+        delivery_mode: "lecture + policy lab (LAB-6A)"
+        exam_sections: ["5.1"]
+      - id: "D3-B4"
+        time: "15:15-17:00"
+        title: "Model Armor, DLP, HITL Interrupts, Mock Exam & Quality Gate 3"
+        delivery_mode: "red-team lab (LAB-6B) + mock exam + Quality Gate 3"
+        exam_sections: ["5.2"]
+
+artifacts:
+  readme: "README.md"
+  commercial_outline: "Course_Outline_Commercial.md"
+  day_1_guide: "Day-1-Instructor-Guide.md"
+  day_2_guide: "Day-2-Instructor-Guide.md"
+  day_3_guide: "Day-3-Instructor-Guide.md"
+  labs_and_gates: "Labs_and_Quality_Gates.md"
+  overview_slides: "Slides_Overview_Marp.md"
+  exam_bank: "assessment/exam_blueprint_and_sample_bank.yaml"
+  validator_script: "assessment/validate_kit.py"

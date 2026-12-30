@@ -2,6 +2,9 @@
 
 *Renaissance Developer Academy · Agent Development Track*
 
+> **Active `r2.0.0` Edition (Dec 2026) — [`/agentic-architect-r2`](agentic-architect-r2/README.md) (`WOW-AA-301`)**  
+> Looking for the updated **3-Day Agentic Architect & Harness Engineering Intensive** aligned 100% to Google Cloud's *Professional Agentic Architect* Exam Guide (`Antigravity` skills/hooks/subagents, `ADK`, `MCP`/`A2A`, `Agent/Skill Registry`, `evalset`/drift ops, `Principal Access Boundary` & `Model Armor`)? Go to [`agentic-architect-r2/`](agentic-architect-r2/README.md). The June 2026 `v1` OpenClaw-based materials below remain preserved as historical quarry.
+
 Build one real autonomous agent, end to end, in three days — then learn to secure it, scale it to a swarm, and navigate it at enterprise scale. This workshop adapts the strongest agent-focused material from across the eight-module Renaissance curriculum into a single, self-contained intensive.
 
 ---

@@ -1,0 +1,338 @@
+# Canonical Assessment Blueprint & Calibrated Scenario Bank (WOW-AA-301, r2.0.0)
+# Structure aligns with courseware-kit-schema-v0.2.md Appendix A:
+#   - Every item carries explicit block provenance (taught_in_block) & exam_section (1.1 - 5.2)
+#   - Type encoding: 0 = Single-Choice (单选), 1 = Multi-Select (多选), 2 = True/False (判断)
+#   - Difficulty: 1 = Easy (recall/recognition), 2 = Medium (comprehension), 3 = Hard (architectural synthesis)
+#   - Sample Rehearsal Paper below totals 100 points across 20 calibrated items (10 Single x 5pt, 4 Multi x 5pt, 6 T/F x 5pt = 5:2:3 ratio; 6:2:2 Advanced difficulty mix = 12 Easy : 4 Medium : 4 Hard) + 2 separate spares.
+#   - Scales directly to a 60-item 3-day full certification bank using the same schema and validator.
+
+metadata:
+  sku: "WOW-AA-301"
+  version: "r2.0.0"
+  paper_mode: "calibrated_rehearsal_20" # 5:2:3 type ratio (10:4:6), 6:2:2 Advanced difficulty ratio (12:4:4), 100 pts total
+  course_level: "advanced" # 高级 -> 6:2:2 difficulty distribution
+  total_points: 100
+
+items:
+  # --- SINGLE CHOICE (type: 0, 10 items x 5 pts = 50 pts) ---
+  - id: "AA-001"
+    type: 0
+    points: 5
+    difficulty: 1
+    exam_section: "1.1"
+    taught_in_block: "D1-B1"
+    stem: "Which Google Cloud tool provides low-code configuration of state-based customer service workflows using pages, transition routes, and event handlers?"
+    options:
+      A: "Customer Experience Agent Studio (CX Agent Studio) / Gemini Enterprise Workflow Builder"
+      B: "Model Armor"
+      C: "Cloud Trace"
+      D: "Memorystore for Redis"
+    answer: "A"
+    rationale: "Section 1.1: Workflow Builder and CX Agent Studio manage low-code state-based pages, transition routes, and event handlers."
+
+  - id: "AA-002"
+    type: 0
+    points: 5
+    difficulty: 1
+    exam_section: "1.2"
+    taught_in_block: "D1-B2"
+    stem: "When connecting proprietary enterprise documents to Gemini Enterprise so queries automatically enforce document-level access controls before generation, which service should you configure?"
+    options:
+      A: "Cloud Trace"
+      B: "Agent Search"
+      C: "Memorystore for Redis"
+      D: "Cloud Build"
+    answer: "B"
+    rationale: "Section 1.2: Agent Search (formerly Vertex AI Search) provides ACL-aware enterprise data grounding for Gemini Enterprise."
+
+  - id: "AA-003"
+    type: 0
+    points: 5
+    difficulty: 1
+    exam_section: "2.1"
+    taught_in_block: "D1-B3"
+    stem: "Your security team requires developers to run autonomous coding agents in an isolated, VPC-perimeter-controlled environment rather than on local laptops with raw credentials. Which environment best satisfies this requirement?"
+    options:
+      A: "Public Cloud Storage bucket static hosting"
+      B: "Local browser localStorage"
+      C: "Cloud Workstations or sandboxed Google Kubernetes Engine (GKE) pods"
+      D: "Unauthenticated Cloud CDN edge cache"
+    answer: "C"
+    rationale: "Section 2.1: Cloud Workstations and sandboxed GKE environments isolate coding-agent execution and prevent local credential sprawl."
+
+  - id: "AA-004"
+    type: 0
+    points: 5
+    difficulty: 2
+    exam_section: "2.2"
+    taught_in_block: "D1-B4"
+    stem: "In Antigravity harness engineering, you want to deterministically block a coding agent from executing destructive database commands regardless of how the user phrases the prompt. Which customization primitive should enforce this rule?"
+    options:
+      A: "A polite reminder at the bottom of README.md"
+      B: "Higher model temperature"
+      C: "An extension hook (before_tool) returning a non-zero refusal on forbidden commands"
+      D: "Few-shot chain-of-thought examples only"
+    answer: "C"
+    rationale: "Section 2.2: Extension hooks act as deterministic sensors outside model weights, blocking unsafe tool calls before execution."
+
+  - id: "AA-005"
+    type: 0
+    points: 5
+    difficulty: 3
+    exam_section: "3.1"
+    taught_in_block: "D2-B1"
+    stem: "A regulated manufacturer needs an agent architecture processing 15,000 telemetry classification events per minute under a strict <300ms latency budget and sovereign VPC residency, while routing <2% ambiguous anomalies to a deeper reasoning model. Which architecture optimizes cost, latency, and compliance?"
+    options:
+      A: "Route 100% of events to the largest frontier SaaS LLM with 32k chain-of-thought tokens"
+      B: "Deploy a self-hosted small language model (SLM) from Model Garden on GKE for high-volume triage and escalate only flagged anomalies to a frontier reasoning LLM"
+      C: "Store raw events in Cloud Storage and review them manually once a month"
+      D: "Disable authentication to shave 10ms off frontier LLM calls"
+    answer: "B"
+    rationale: "Section 3.1: Tiered SLM (self-hosted via Model Garden for sovereign low-latency triage) + frontier LLM escalation balances cost, security, and latency."
+
+  - id: "AA-006"
+    type: 0
+    points: 5
+    difficulty: 1
+    exam_section: "3.1"
+    taught_in_block: "D2-B2"
+    stem: "Which capability in Google Cloud's Agent Platform is purpose-built to persist and recall extracted long-term user and workflow memories across separate ADK sessions?"
+    options:
+      A: "Agent Platform Memory Bank"
+      B: "Cloud DNS"
+      C: "Cloud Armor WAF"
+      D: "Artifact Registry container tags"
+    answer: "A"
+    rationale: "Section 3.1: Agent Platform Memory Bank and managed sessions provide session and long-term memory persistence for ADK agents."
+
+  - id: "AA-007"
+    type: 0
+    points: 5
+    difficulty: 2
+    exam_section: "3.3"
+    taught_in_block: "D2-B4"
+    stem: "Your orchestrator agent needs to discover an autonomous specialist agent owned by another internal department and delegate an asynchronous, multi-turn sub-task to it while exchanging structured artifacts. Which protocol and service pair fits best?"
+    options:
+      A: "Agent2Agent (A2A) protocol paired with Agent Registry"
+      B: "Raw SMTP email polling"
+      C: "Static CSV uploads over FTP"
+      D: "Hardcoded localhost UNIX sockets across VPCs"
+    answer: "A"
+    rationale: "Section 3.3: A2A standardizes agent-to-agent task delegation while Agent Registry manages discovery and governance."
+
+  - id: "AA-008"
+    type: 0
+    points: 5
+    difficulty: 1
+    exam_section: "4.1"
+    taught_in_block: "D3-B1"
+    stem: "During CI testing of an ADK agent, you need to verify not only the final answer text, but also that the agent invoked the exact expected sequence of tools against a golden dataset. Which tool should you use?"
+    options:
+      A: "ADK evaluation tooling (evalset)"
+      B: "VPC Flow Logs"
+      C: "Cloud Billing budget alerts"
+      D: "Cloud NAT"
+    answer: "A"
+    rationale: "Section 4.1: ADK evalset evaluates both tool-execution trajectories and response/retrieval quality against golden datasets."
+
+  - id: "AA-009"
+    type: 0
+    points: 5
+    difficulty: 3
+    exam_section: "4.2"
+    taught_in_block: "D3-B2"
+    stem: "Production p95 latency on your Cloud Run agent spiked from 1.8s to 7.4s and token costs jumped 12x without HTTP 500 errors. Cloud Trace reveals the agent calling the same inventory MCP tool 16 times per turn whenever a SKU returns status='backordered_partial'. What is the soundest architectural fix?"
+    options:
+      A: "Increase Cloud Run request timeout to 60 minutes so the agent can retry 200 times"
+      B: "Define an explicit handling contract for partial status in the tool schema, enforce a max-step circuit breaker in the ADK loop, and add that edge case to the CI evalset"
+      C: "Disable Cloud Trace logging to reduce I/O latency"
+      D: "Switch all traffic to a higher temperature so responses vary randomly"
+    answer: "B"
+    rationale: "Section 4.2: Runaway reasoning loops on ambiguous tool payloads require explicit tool-schema contracts, deterministic loop caps, and regression evalset coverage."
+
+  - id: "AA-010"
+    type: 0
+    points: 5
+    difficulty: 3
+    exam_section: "5.1"
+    taught_in_block: "D3-B3"
+    stem: "A procurement agent holds an Agent Identity to draft purchase orders, but security policy mandates it must NEVER execute direct payments or access HR payroll tables, even if tricked by an indirect prompt injection. Which Google Cloud control enforces this upper permission ceiling outside the LLM?"
+    options:
+      A: "Adding 'NEVER access payroll' in bold capital letters to the system prompt"
+      B: "Configuring Principal Access Boundary (PAB) policies on the Agent Identity alongside Agent Gateway policy enforcement"
+      C: "Asking the LLM to self-score its own security compliance after tool execution"
+      D: "Increasing vector search top-K from 5 to 20"
+    answer: "B"
+    rationale: "Section 5.1: Principal Access Boundary (PAB) on Agent Identity enforces an IAM-level permission ceiling outside model reasoning."
+
+  # --- MULTI-SELECT (type: 1, 4 items x 5 pts = 20 pts) ---
+  - id: "AA-011"
+    type: 1
+    points: 5
+    difficulty: 2
+    exam_section: "2.2"
+    taught_in_block: "D1-B4"
+    stem: "Which TWO practices follow Antigravity harness-engineering best practices when scaling coding-agent workflows across an enterprise engineering team?"
+    options:
+      A: "Isolating multi-file read-only research or security audits inside dedicated subagents so the main agent's context window stays clean"
+      B: "Hardcoding production API secrets directly inside shared SKILL.md files"
+      C: "Packaging vetted skills, extension hooks, and MCP configurations as versioned plugins managed with Agents CLI and Skill Registry"
+      D: "Disabling automated linters and tests so coding agents finish edits faster"
+    answer: "AC"
+    rationale: "Section 2.2: Subagents prevent context rot, and plugins + Agents CLI + Skill Registry provide governed enterprise reuse."
+
+  - id: "AA-012"
+    type: 1
+    points: 5
+    difficulty: 2
+    exam_section: "3.2"
+    taught_in_block: "D2-B3"
+    stem: "Your RAG-backed ADK agent retrieves top-20 chunks from Vector Search, but closely worded legacy policy versions often distract the model into selecting the wrong tool parameter. Which TWO improvements directly raise retrieval precision and domain grounding?"
+    options:
+      A: "Add a reranking stage in Agent Retrieval / RAG Engine to score semantic relevance before injecting context"
+      B: "Remove all document metadata timestamps and version tags prior to indexing"
+      C: "Filter or boost by authoritative version/effective-date metadata and expose governed structured lookups via a Google Cloud MCP server"
+      D: "Concatenate the entire 50-MB policy archive into every prompt without retrieval"
+    answer: "AC"
+    rationale: "Section 3.2: Reranking plus metadata-filtered Vector Search / governed MCP lookups sharpen grounding and prevent distractor chunks."
+
+  - id: "AA-013"
+    type: 1
+    points: 5
+    difficulty: 1
+    exam_section: "4.1"
+    taught_in_block: "D3-B1"
+    stem: "Which TWO components are essential when designing a continuous evaluation pipeline for a production agentic system on Google Cloud?"
+    options:
+      A: "A curated golden dataset covering nominal tasks, tool-routing traps, and edge cases"
+      B: "Automated evaluation runs using ADK evalset or Gen AI evaluation service with calibrated success criteria / autoraters"
+      C: "Deleting failed production traces immediately so average scores stay high"
+      D: "Testing exclusively with a single happy-path prompt written by the developer"
+    answer: "AB"
+    rationale: "Section 4.1: Golden datasets (including edge cases) paired with automated ADK / Gen AI evaluation service pipelines underpin continuous evaluation."
+
+  - id: "AA-014"
+    type: 1
+    points: 5
+    difficulty: 3
+    exam_section: "5.2"
+    taught_in_block: "D3-B4"
+    stem: "An enterprise agent ingests customer-uploaded PDFs and can trigger account refunds. Which THREE controls together establish defense-in-depth against indirect prompt injection, PII leakage, and unauthorized high-value refunds?"
+    options:
+      A: "Screen inbound documents and model outputs with Model Armor to detect embedded prompt-injection payloads"
+      B: "Apply Sensitive Data Protection to redact or mask PII before logging or external context propagation"
+      C: "Enforce a deterministic human-in-the-loop (HITL) approval gate and propagate scoped user identity via Agent Gateway before executing refunds above threshold"
+      D: "Grant the agent an unrestricted Project Owner IAM role so tool calls never fail"
+    answer: "ABC"
+    rationale: "Section 5.2: Model Armor (injection defense), Sensitive Data Protection (PII DLP), and HITL + Agent Gateway identity propagation deliver defense-in-depth."
+
+  # --- TRUE / FALSE (type: 2, 6 items x 5 pts = 30 pts) ---
+  - id: "AA-015"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "1.2"
+    taught_in_block: "D1-B2"
+    stem: "Gemini Enterprise workflows can ingest and process unstructured multimodal inputs—including video, audio, and images—alongside text data sources."
+    options:
+      A: "True"
+      B: "False"
+    answer: "A"
+    rationale: "Section 1.2 explicitly covers ingesting and processing unstructured multimodal data (videos, audio, images)."
+
+  - id: "AA-016"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "2.1"
+    taught_in_block: "D1-B3"
+    stem: "Model Context Protocol (MCP) servers can be attached to coding agents such as Antigravity to expose structured enterprise tools and context safely."
+    options:
+      A: "True"
+      B: "False"
+    answer: "A"
+    rationale: "Section 2.1 explicitly includes configuring coding agents (Antigravity, Claude Code) with MCP servers and custom skills."
+
+  - id: "AA-017"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "3.3"
+    taught_in_block: "D2-B4"
+    stem: "When latency is critical and three specialist checks have no data dependency on one another, running them as sequential agents is always faster than a parallel multi-agent workflow."
+    options:
+      A: "True"
+      B: "False"
+    answer: "B"
+    rationale: "Section 3.3: Independent checks should use a parallel multi-agent workflow to bound latency by the slowest single branch rather than their sum."
+
+  - id: "AA-018"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "4.2"
+    taught_in_block: "D3-B2"
+    stem: "Agent Runtime, Cloud Run, and Google Kubernetes Engine (GKE) are all valid Google Cloud production runtimes that an architect selects among based on workload control, scaling, and cost requirements."
+    options:
+      A: "True"
+      B: "False"
+    answer: "A"
+    rationale: "Section 4.2 explicitly lists Agent Runtime, Cloud Run, and GKE as production runtime options selected by use case and cost."
+
+  - id: "AA-019"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "5.1"
+    taught_in_block: "D3-B3"
+    stem: "OAuth 2.0 can be used to authenticate and scope agent-to-tool API calls in governed Google Cloud agentic architectures."
+    options:
+      A: "True"
+      B: "False"
+    answer: "A"
+    rationale: "Section 5.1 explicitly covers implementing authentication and secure tool execution using OAuth 2.0."
+
+  - id: "AA-020"
+    type: 2
+    points: 5
+    difficulty: 1
+    exam_section: "5.2"
+    taught_in_block: "D3-B4"
+    stem: "Writing strict natural-language instructions in a system prompt eliminates the need for Principal Access Boundary (PAB) policies, Model Armor, or human-in-the-loop (HITL) controls."
+    options:
+      A: "True"
+      B: "False"
+    answer: "B"
+    rationale: "Sections 5.1 & 5.2: Prompts are probabilistic guidance, never deterministic security controls; PAB, Model Armor, and HITL enforce boundaries outside the model."
+
+# Separate spares sheet (excluded from the 100-point paper total per courseware-kit-schema-v0.2.md Appendix A.1)
+spares:
+  - id: "AA-SP-01"
+    type: 0
+    points: 5
+    difficulty: 2
+    exam_section: "3.2"
+    taught_in_block: "D2-B3"
+    stem: "Which service acts as a centralized catalog to register, discover, and apply governance policies across prebuilt and custom enterprise agents?"
+    options:
+      A: "Agent Registry"
+      B: "Cloud Spanner Backup"
+      C: "Cloud CDN"
+      D: "Persistent Disk Snapshot"
+    answer: "A"
+    rationale: "Sections 3.2, 3.3 & 5.1: Agent Registry catalogs agents and supports discovery and governance policies."
+
+  - id: "AA-SP-02"
+    type: 0
+    points: 5
+    difficulty: 2
+    exam_section: "2.2"
+    taught_in_block: "D1-B4"
+    stem: "Which CLI tool in Google Cloud's Agent Platform augments Antigravity to configure skills (including agent vs. human mode) and manage deployed agents?"
+    options:
+      A: "Agents CLI"
+      B: "gsutil"
+      C: "bq"
+      D: "kubectl-proxy-legacy"
+    answer: "A"
+    rationale: "Sections 2.2 & 3.1: Agents CLI configures skills, plugins, agent vs. human mode, and manages deployed agents."
