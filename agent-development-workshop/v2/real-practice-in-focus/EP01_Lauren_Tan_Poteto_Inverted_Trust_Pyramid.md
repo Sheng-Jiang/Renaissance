@@ -32,7 +32,7 @@
 
 ## Drop-In Marp Slides (4 Slides)
 
-```markdown
+````markdown
 ---
 marp: true
 theme: default
@@ -92,5 +92,5 @@ footer: "WOW-AA-301 D1-B4 (primary) · WOW-AF-201 M03 (teaser)"
 
 **Monday-Morning Move:**
 Pick **3 prose rules** in your `AGENTS.md` / `SKILL.md` this week → convert each to a **linter, hook, or CI test** → delete the prose.
-```
+````
 

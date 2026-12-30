@@ -80,7 +80,7 @@ schedule:
         scars: []
         delivery_mode: "lecture + decision matrix + teaser"
       - id: "D1-B4"
-        time: "15:15-17:00"
+        time: "15:15-17:15"
         title: "Deterministic Tool-Calling Agents (ADK + verify_poem_rhythm Referee)"
         modules: ["M04"]
         demos: ["DEMO-2"]
@@ -113,7 +113,7 @@ schedule:
         scars: ["SCAR-5", "SCAR-6"]
         delivery_mode: "lecture + SQL/index deep dive"
       - id: "D2-B4"
-        time: "15:15-17:00"
+        time: "15:15-17:15"
         title: "3-Tier Semantic Cache (Redis L1 → pgvector L2 → Firestore L3) & Pipeline Hygiene"
         modules: ["M08", "M09"]
         demos: ["DEMO-4"]
@@ -146,7 +146,7 @@ schedule:
         scars: ["SCAR-7"]
         delivery_mode: "lecture + live audit demo (DEMO-6A)"
       - id: "D3-B4"
-        time: "15:15-17:00"
+        time: "15:15-17:15"
         title: "OpenTelemetry Waterfall, Alerting/Circuit-Breakers, 30-Day Rollout & Stage 2 Bridge"
         modules: ["M13", "M14"]
         demos: ["DEMO-6"]

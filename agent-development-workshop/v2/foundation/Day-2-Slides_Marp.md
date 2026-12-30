@@ -21,7 +21,7 @@ footer: "Reference App: Poetry / 声律华章 · Google Cloud Native Spine (v2)"
 | `D2-B1` (09:00–10:30) | **`M05`** | Containerizing AI Apps & `Cloud Run` Concurrency Scaling | `SCAR-4` (Idle CPU trap) |
 | `D2-B2` (10:45–12:15) | **`M06`** | Async Queues (`Cloud Tasks`/`Pub/Sub`), `HTTP 202` & DLQ | **`DEMO-3`** · `SCAR-5A` (Missing tables) |
 | `D2-B3` (13:30–15:00) | **`M07`** | Vector Storage & Hybrid Retrieval (`Firestore` + `pgvector`) | `SCAR-5B` (Conn storm) · `SCAR-6` |
-| `D2-B4` (15:15–17:00) | **`M08`–`M09`** | 3-Tier Cache (`Redis` → `pgvector` → `Firestore`) & Hygiene | **`DEMO-4`** · `SCAR-6` (Recall wipeout) |
+| `D2-B4` (15:15–17:15) | **`M08`–`M09`** | 3-Tier Cache (`Redis` → `pgvector` → `Firestore`) & Hygiene | **`DEMO-4`** · `SCAR-6` (Recall wipeout) |
 
 ---
 
@@ -157,7 +157,7 @@ Modern AI apps have **three distinct read patterns**:
 **Broken (Post-Filter — global top-100 recall wiped out `0.57%` 白居易):**
 ```sql
 SELECT * FROM (
-  SELECT id, author, content, embedding <=> \$1 AS dist
+  SELECT id, author, content, embedding <=> $1 AS dist
   FROM poem_lines ORDER BY dist LIMIT 100
 ) topk
 WHERE author = '白居易';  -- often 0 rows when crowded out!
@@ -165,7 +165,7 @@ WHERE author = '白居易';  -- often 0 rows when crowded out!
 
 **Fixed (Pre-Filter — returns author's true nearest neighbors):**
 ```sql
-SELECT id, author, content, embedding <=> \$1 AS dist
+SELECT id, author, content, embedding <=> $1 AS dist
 FROM poem_lines
 WHERE author = '白居易'   -- filter applied BEFORE taking top K
 ORDER BY dist LIMIT 5;

@@ -33,7 +33,7 @@ footer: "Reference App: Poetry / 声律华章 · Google Cloud Native Spine (v2)"
 | `D1-B1` (09:00–10:30) | **`M01`** | Cloud AI 5-Layer Stack & Model API Discipline | `SCAR-1` (`15s` vs. `100s` timeout) |
 | `D1-B2` (10:45–12:15) | **`M02`** | Prompting, RAG 3 Decisions & Grounding | **`DEMO-1`** · `SCAR-2` (Silent 0-row RAG) |
 | `D1-B3` (13:30–15:00) | **`M03`** | Low-Code Triage, `Workflow Builder` & `Antigravity` Teaser | Decision Matrix |
-| `D1-B4` (15:15–17:00) | **`M04`** | Deterministic Tool-Calling Agents (`ADK` + Referee) | **`DEMO-2`** · `SCAR-3` (Prosody referee) |
+| `D1-B4` (15:15–17:15) | **`M04`** | Deterministic Tool-Calling Agents (`ADK` + Referee) | **`DEMO-2`** · `SCAR-3` (Prosody referee) |
 
 ---
 

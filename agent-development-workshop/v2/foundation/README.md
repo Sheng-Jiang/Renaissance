@@ -22,15 +22,15 @@ Most enterprise AI workshops skip straight from toy notebooks to multi-agent buz
 | **Day 1** | `D1-B1` (09:00–10:30) | `M01` | Cloud AI 5-Layer Stack & Model API Discipline | — | `SCAR-1` (`15s` vs. `100s` + shared retry signal) |
 | **Day 1** | `D1-B2` (10:45–12:15) | `M02` | Prompting, RAG 3 Decisions & Grounding (`Gemini` + `Agent Search`) | **`DEMO-1`** (RAG On/Off toggle) | `SCAR-2` (Silent 0-row RAG fallback) |
 | **Day 1** | `D1-B3` (13:30–15:00) | `M03` | Low-Code Triage, `Workflow Builder` & `Antigravity` Coding-Agent Teaser | — | — |
-| **Day 1** | `D1-B4` (15:15–17:00) | `M04` | Deterministic Tool-Calling Agents (`ADK` + `verify_poem_rhythm` referee, max-3 loop, 4-poet parallel collab) | **`DEMO-2`** (ReAct trace & referee loop) | `SCAR-3` (LLM self-grading prosody fails) |
+| **Day 1** | `D1-B4` (15:15–17:15) | `M04` | Deterministic Tool-Calling Agents (`ADK` + `verify_poem_rhythm` referee, max-3 loop, 4-poet parallel collab) | **`DEMO-2`** (ReAct trace & referee loop) | `SCAR-3` (LLM self-grading prosody fails) |
 | **Day 2** | `D2-B1` (09:00–10:30) | `M05` | Containerizing AI Apps & `Cloud Run` Concurrency / Event Scaling | — | `SCAR-4` (Idle CPU during LLM I/O wait) |
 | **Day 2** | `D2-B2` (10:45–12:15) | `M06` | Async Queues (`Cloud Tasks` / `Pub/Sub`), `HTTP 202`, Idempotency & DLQ | **`DEMO-3`** (5-request `HTTP 202` spike) | `SCAR-5` (Missing tables silently wiping limits/audit) |
 | **Day 2** | `D2-B3` (13:30–15:00) | `M07` | Vector Storage & Hybrid Retrieval (`Firestore` / `Vector Search` + `Cloud SQL pgvector`) | — | `SCAR-5` (Conn storm) · `SCAR-6` (Post-filter wipeout) |
-| **Day 2** | `D2-B4` (15:15–17:00) | `M08`, `M09` | 3-Tier Semantic Cache (`Memorystore Redis` L1 → `pgvector` L2 → `Firestore` L3) & Pipeline Hygiene | **`DEMO-4`** (3-tier latency & pre-filter proof) | `SCAR-6` (Recall & TTL invalidation) |
+| **Day 2** | `D2-B4` (15:15–17:15) | `M08`, `M09` | 3-Tier Semantic Cache (`Memorystore Redis` L1 → `pgvector` L2 → `Firestore` L3) & Pipeline Hygiene | **`DEMO-4`** (3-tier latency & pre-filter proof) | `SCAR-6` (Recall & TTL invalidation) |
 | **Day 3** | `D3-B1` (09:00–10:30) | `M10` | Multimodal Photo-to-Poem & Open-Upload Defense (`Gemini` Vision + `Model Armor`) | **`DEMO-5A`** (Mobile QR photo-to-poem + block) | `SCAR-7` (Indirect prompt injection) |
 | **Day 3** | `D3-B2` (10:45–12:15) | `M11` | Complex Vertical Ancient-Book OCR Pipeline (`Accuracy / Completeness / Truncation / Conflict` → feeds `DEMO-1`) | **`DEMO-5B`** (OCR → index closed loop) | `SCAR-7` (Vertical OCR scars) |
 | **Day 3** | `D3-B3` (13:30–15:00) | `M12` | Security Boundaries in Code & IAM (`Secret Manager`, 3-tier auth, end-user audit, desensitized `Bid2` redlines) | **`DEMO-6A`** (Zero-plaintext `grep` + auth check) | `SCAR-7` (Service account vs. end-user audit) |
-| **Day 3** | `D3-B4` (15:15–17:00) | `M13`, `M14` | OpenTelemetry Waterfall (`Cloud Trace` / Log Explorer), Alerting/Circuit-Breakers, 30-Day Rollout & Bridge to `WOW-AA-301` | **`DEMO-6B`** (Trace waterfall & 2 log queries) | — |
+| **Day 3** | `D3-B4` (15:15–17:15) | `M13`, `M14` | OpenTelemetry Waterfall (`Cloud Trace` / Log Explorer), Alerting/Circuit-Breakers, 30-Day Rollout & Bridge to `WOW-AA-301` | **`DEMO-6B`** (Trace waterfall & 2 log queries) | — |
 
 ---
 

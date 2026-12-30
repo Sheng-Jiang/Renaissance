@@ -21,7 +21,7 @@ footer: "Reference App: Poetry / 声律华章 · Google Cloud Native Spine (v2)"
 | `D3-B1` (09:00–10:30) | **`M10`** | Multimodal Photo-to-Poem & Open-Upload Defense | **`DEMO-5A`** (QR + `Model Armor`) · `SCAR-7B` |
 | `D3-B2` (10:45–12:15) | **`M11`** | Vertical Ancient-Book OCR → Closed-Loop Indexing | **`DEMO-5B`** (Feeds `DEMO-1`!) · `SCAR-7A` |
 | `D3-B3` (13:30–15:00) | **`M12`** | Security Boundaries in Code & IAM + `Bid2` Redlines | **`DEMO-6A`** · `SCAR-7C` |
-| `D3-B4` (15:15–17:00) | **`M13`–`M14`** | OTel Waterfall, Alerting, 30-Day Rollout & Stage 2 Bridge | **`DEMO-6B`** + Exam |
+| `D3-B4` (15:15–17:15) | **`M13`–`M14`** | OTel Waterfall, Alerting, 30-Day Rollout & Stage 2 Bridge | **`DEMO-6B`** + Exam |
 
 ---
 
@@ -116,7 +116,7 @@ Never ingest OCR straight into RAG blind. Measure **4 exact metrics**:
 | Concern | Weak (Prompt-Only) | Strong (Code & IAM) |
 | :--- | :--- | :--- |
 | **Secrets** | "Don't reveal the API key" | Key never enters context; fetched from **`Secret Manager`** via Workload Identity |
-| **Tenant Isolation** | "Only answer about Tenant A" | `WHERE tenant_id = \$claim` enforced deterministically in SQL / IAM |
+| **Tenant Isolation** | "Only answer about Tenant A" | `WHERE tenant_id = $claim` enforced deterministically in SQL / IAM |
 | **High-Risk Actions** | "Ask user if unsure" | Explicit **human-confirmation gate** before mutating DB / sending email |
 | **Data Exposure** | "Redact PII before replying" | Deterministic DLP / `Model Armor` redaction layer outside the model |
 

@@ -9,7 +9,7 @@ Runs in one command (`python3 scripts/check_repo.py`):
      and required practitioner stamps (`印`, `真实教训`, `演示`).
   4. Relative Markdown link & table column-width check across README.md, wow-flight-simulator/README.md,
      and all Markdown files under agent-development-workshop/.
-  5. Confidentiality guard across agent-development-workshop/v2/ and wow-flight-simulator/.
+  5. Confidentiality guard across agent-development-workshop/v2/ and wow-flight-simulator/ (CJK-safe).
   6. KaTeX unescaped `$` prose lint across agent-development-workshop/v2/**/*.md.
 """
 
@@ -29,32 +29,55 @@ EXPECTED_ZH_DECKS = {
     "Day-3-Slides_zh_Marp.md": (44, ("印", "企业参考案例", "演示 5", "演示 6")),
 }
 
+_FENCE_OPEN_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 
-def strip_frontmatter_and_code(text: str) -> list[str]:
+
+def contains_forbidden_term(term: str, text: str) -> bool:
+    if term.isascii():
+        return bool(
+            re.search(rf"(?<![A-Za-z0-9_]){re.escape(term)}(?![A-Za-z0-9_])", text, re.IGNORECASE)
+        )
+    return term in text
+
+
+def update_fence_state(line: str, state: tuple[str, int] | None) -> tuple[tuple[str, int] | None, bool]:
+    if state is None:
+        m = _FENCE_OPEN_RE.match(line)
+        if m:
+            marker, info = m.group(1), m.group(2)
+            # CommonMark: backtick fence info strings may not contain backticks
+            if marker[0] == "`" and "`" in info:
+                return None, False
+            return (marker[0], len(marker)), True
+        return None, False
+    ch, n = state
+    if re.match(rf"^\s*{re.escape(ch)}{{{n},}}\s*$", line):
+        return None, True
+    return state, False
+
+
+def strip_frontmatter(text: str) -> tuple[bool, list[str]]:
     lines = text.splitlines()
-    start = 0
-    if lines and lines[0].strip() == "---":
-        for idx in range(1, len(lines)):
-            if lines[idx].strip() == "---":
-                start = idx + 1
-                break
-    return lines[start:]
+    if not lines or lines[0].strip() != "---":
+        return False, lines
+    for idx in range(1, len(lines)):
+        if lines[idx].strip() == "---":
+            return True, lines[idx + 1 :]
+    return False, lines
 
 
 def count_marp_slides(path: Path) -> tuple[bool, int, str]:
     text = path.read_text(encoding="utf-8")
-    lines = text.splitlines()
-    has_fm = bool(lines and lines[0].strip() == "---")
-    body = strip_frontmatter_and_code(text)
-    if not has_fm or body is lines:
+    has_fm, body = strip_frontmatter(text)
+    if not has_fm:
         return False, 0, text
-    in_code = False
+    fence_state: tuple[str, int] | None = None
     breaks = 0
     for ln in body:
-        if ln.strip().startswith("```"):
-            in_code = not in_code
+        fence_state, is_fence = update_fence_state(ln, fence_state)
+        if is_fence or fence_state is not None:
             continue
-        if not in_code and ln.strip() == "---":
+        if ln.strip() == "---":
             breaks += 1
     return True, breaks + 1, text
 
@@ -93,7 +116,9 @@ def main() -> int:
             continue
         has_fm, count, raw = count_marp_slides(p)
         if not has_fm:
-            failures.append(f"{fname}: missing Marp YAML frontmatter")
+            failures.append(f"{fname}: missing or unclosed Marp YAML frontmatter")
+            zh_counts.append(f"{fname}: INVALID")
+            continue
         if count != expected_n:
             failures.append(f"{fname}: expected {expected_n} slides, got {count}")
         for st in stamps:
@@ -111,13 +136,11 @@ def main() -> int:
     ]
     for md in md_targets:
         lines = md.read_text(encoding="utf-8").splitlines()
-        in_code = False
+        fence_state: tuple[str, int] | None = None
         tbl: list[str] = []
         for idx, line in enumerate(lines, 1):
-            if line.strip().startswith("```"):
-                in_code = not in_code
-                continue
-            if in_code:
+            fence_state, is_fence = update_fence_state(line, fence_state)
+            if is_fence or fence_state is not None:
                 continue
             for m in re.finditer(r"\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)", line):
                 t = m.group(1)
@@ -154,7 +177,7 @@ def main() -> int:
             if path.name in ("validate_foundation.py", "check_repo.py"):
                 text = "\n".join(ln for ln in text.splitlines() if "FORBIDDEN_TERMS" not in ln)
             for term in FORBIDDEN_TERMS:
-                if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE):
+                if contains_forbidden_term(term, text):
                     failures.append(f"Confidential term '{term}' in {path.relative_to(ROOT)}")
                     conf_hits += 1
 
@@ -162,13 +185,11 @@ def main() -> int:
     katex_issues = 0
     v2_root = ROOT / "agent-development-workshop" / "v2"
     for md in sorted(v2_root.rglob("*.md")):
-        in_code = False
+        fence_state = None
         para: list[tuple[int, str]] = []
         for idx, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
-            if line.strip().startswith("```"):
-                in_code = not in_code
-                continue
-            if in_code:
+            fence_state, is_fence = update_fence_state(line, fence_state)
+            if is_fence or fence_state is not None:
                 continue
             if not line.strip() or line.strip() == "---":
                 if para and find_unescaped_dollar_pair(" ".join(p for _, p in para)):
