@@ -6,7 +6,9 @@ This repository houses the lesson plans, slide decks, exercise guides, and proje
 
 > **Active 2027 Flagship Programs**
 > - **Layer 3 (PM, PMO & Hybrid Delivery Governance) — [`/wow-flight-simulator`](wow-flight-simulator/README.md) (`WOW-FS-101`, `r1.0.0`):** 2-day (and 4 × 3h global online) governed human–AI PM simulation built on the `WoW` method compiler (`Project HELIOS-APAC`), targeting European MNCs in China & Southeast Asia (NLC revenue-share overlay) plus direct and open-internet commercialization.
-> - **Layer 2 & 1 (Technical / Cloud Agentic Architecture) — [`/agent-development-workshop/v2`](agent-development-workshop/v2/README.md) (`WOW-AA-301`, `v2`):** 3-day hands-on *Agentic Architect & Harness Engineering* intensive aligned 100% to Google Cloud's *Professional Agentic Architect* exam guide ([Background research](Background/FDE_Relevance_Deep_Research_Dec2026.md)).
+> - **Layer 2 & 1 (Technical / Cloud Agentic Ladder — [`/agent-development-workshop/v2`](agent-development-workshop/v2/README.md)):** Two-stage 3+3 day progression on Google Cloud ([Background research](Background/FDE_Relevance_Deep_Research_Dec2026.md)):
+>   - **Stage 1 — Agent Foundation ([`v2/foundation/`](agent-development-workshop/v2/foundation/README.md), `WOW-AF-201`, Intermediate):** 3-day scarred-production cloud AI engineering intensive (14 modules, 6 threaded `Poetry / 声律华章` GCP `DemoHub` live demos, 7 real production scars; lecture + live demos primary with optional lab extension).
+>   - **Stage 2 — Agentic Architect ([`v2/architect/`](agent-development-workshop/v2/architect/README.md), `WOW-AA-301`, Advanced):** 3-day *Agentic Architect & Harness Engineering* intensive aligned 100% to Google Cloud's *Professional Agentic Architect* exam guide (`11/11` sections, `28/28` tools).
 >
 > *`module-1` through `module-8` and [`agent-development-workshop/v1/`](agent-development-workshop/v1/README.md) (`OpenClaw` era) are preserved untouched as legacy content quarry.*
 

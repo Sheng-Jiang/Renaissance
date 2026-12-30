@@ -1,0 +1,310 @@
+sku: WOW-AF-201
+title: "Agent Foundation: Cloud AI Engineering, Data Foundations & Production Readiness"
+subtitle: "A 3-Day Scarred-Production Intensive on Google Cloud (Stage 1 of 2)"
+version: "v2"
+release_date: "2026-12-30"
+
+progression:
+  stage: 1
+  total_stages: 2
+  next_stage_sku: "WOW-AA-301"
+  next_stage_path: "../architect/README.md"
+
+# Per courseware-kit-schema-v0.2.md §3: tool/platform layer versions move independently of the pedagogical spine
+tool_layer:
+  profile_id: "gcp-foundation-2026.12"
+  reference_app: "Poetry / 声律华章 (DemoHub 6-panel Web + CLI suite, adapted from Poetry@52475d4)"
+  alternate_profiles_supported:
+    - id: "azure-foundry-2026.09"
+      note: "Original Azure-AI-三天精讲 skin (Azure OpenAI, Prompt Flow, Container Apps, Service Bus, PostgreSQL pgvector, Redis, Document Intelligence, Content Safety, Key Vault, App Insights)."
+    - id: "domestic-multicloud"
+      note: "Swaps managed cloud primitives for K8s/Knative, OpenAI-compatible Qwen/DeepSeek gateway, RabbitMQ/Kafka, pgvector, Redis, and domestic OCR/WAF/Vault/OTel stack."
+
+ip_ownership:
+  course_design_and_labs: "proprietary_ours"
+  reference_app_adaptation: "proprietary_ours"
+  trademark_notice: "Google Cloud, Gemini, Vertex AI, ADK, Antigravity, Cloud Run, and Model Armor are trademarks of Google LLC. Independent practitioner curriculum."
+
+format:
+  duration_days: 3
+  contact_hours: 19.5
+  level: "intermediate" # Maps to 中级 (6:3:1 Easy:Medium:Hard ratio in courseware-kit-schema-v0.2.md Appendix A.2)
+  cohort_size: "12-30 engineers / tech leads"
+  delivery_modes: ["lecture-plus-live-demos-primary", "optional-hands-on-lab-extension"]
+  delivery_note: "Standard format is instructor-led lecture + 6 live threaded demos, with Day 3 DEMO-5A (QR photo-to-poem) as the single live participant hands-on moment; optional hands-on lab extension applies when a client provisions a GCP sandbox."
+  languages_supported: ["en", "zh-CHS"]
+
+target_audience:
+  - "Software, backend, and cloud engineers building their first production LLM, RAG, or tool-calling Agent service"
+  - "Technical Leads and Solution Engineers who need to avoid the 7 most expensive real-world AI deployment failures"
+  - "Teams preparing to enter Stage 2 (WOW-AA-301 Agentic Architect & Harness Engineering)"
+
+prerequisites:
+  - "Comfort reading and writing Python or TypeScript/Node.js and basic SQL"
+  - "Familiarity with HTTP APIs, Git, and Docker container fundamentals"
+  - "No prior production agent framework experience required"
+
+learning_outcomes:
+  - "Architect a 5-layer cloud AI application with resilient timeout, retry, streaming, and error boundaries."
+  - "Make defensible RAG chunking, embedding, and grounding decisions—and eliminate silent 0-row retrieval fallbacks."
+  - "Choose pragmatically between low-code workflows (Workflow Builder / Agent Search) and code-first ADK agents with deterministic referee tools."
+  - "Deploy LLM-backed services on Cloud Run with concurrency/event autoscaling and Cloud Tasks/Pub/Sub HTTP 202 async queues."
+  - "Build a 3-tier retrieval and semantic caching stack (Memorystore Redis L1 → Cloud SQL pgvector L2 pre-filter → Firestore/Vector Search L3) free of post-filter recall wipeouts and connection storms."
+  - "Ingest multimodal images and vertical traditional Chinese OCR documents safely using Gemini Vision and Model Armor indirect-injection defense, feeding verified chunks back into the RAG index."
+  - "Enforce security boundaries in code and IAM (Secret Manager, 3-tier auth, end-user identity audit logs) and debug latency/errors via OpenTelemetry trace waterfalls and Cloud Logging queries."
+
+schedule:
+  day_1:
+    theme: "Cloud AI Foundations, RAG Grounding & Deterministic Agents"
+    contact_hours: 6.5
+    blocks:
+      - id: "D1-B1"
+        time: "09:00-10:30"
+        title: "Cloud AI 5-Layer Stack & Model API Discipline"
+        modules: ["M01"]
+        demos: []
+        scars: ["SCAR-1"]
+        delivery_mode: "lecture + architecture walkthrough"
+      - id: "D1-B2"
+        time: "10:45-12:15"
+        title: "Prompting, RAG 3 Decisions & Grounding (Gemini + Agent Search)"
+        modules: ["M02"]
+        demos: ["DEMO-1"]
+        scars: ["SCAR-2"]
+        delivery_mode: "lecture + live demo (DEMO-1)"
+      - id: "D1-B3"
+        time: "13:30-15:00"
+        title: "Low-Code Triage, Workflow Builder & Antigravity Coding-Agent Teaser"
+        modules: ["M03"]
+        demos: []
+        scars: []
+        delivery_mode: "lecture + decision matrix + teaser"
+      - id: "D1-B4"
+        time: "15:15-17:15"
+        title: "Deterministic Tool-Calling Agents (ADK + verify_poem_rhythm Referee)"
+        modules: ["M04"]
+        demos: ["DEMO-2"]
+        scars: ["SCAR-3"]
+        delivery_mode: "lecture + live demo (DEMO-2) + code review"
+
+  day_2:
+    theme: "Cloud Architecture, Async Queues & 3-Tier Data Foundations"
+    contact_hours: 6.5
+    blocks:
+      - id: "D2-B1"
+        time: "09:00-10:30"
+        title: "Containerizing AI Apps & Cloud Run Concurrency / Event Scaling"
+        modules: ["M05"]
+        demos: []
+        scars: ["SCAR-4"]
+        delivery_mode: "lecture + scaling comparison"
+      - id: "D2-B2"
+        time: "10:45-12:15"
+        title: "Async Queues (Cloud Tasks / Pub/Sub), HTTP 202, Idempotency & DLQ"
+        modules: ["M06"]
+        demos: ["DEMO-3"]
+        scars: ["SCAR-5"]
+        delivery_mode: "lecture + live demo (DEMO-3)"
+      - id: "D2-B3"
+        time: "13:30-15:00"
+        title: "Vector Storage & Hybrid Retrieval (Firestore/Vector Search + Cloud SQL pgvector)"
+        modules: ["M07"]
+        demos: []
+        scars: ["SCAR-5", "SCAR-6"]
+        delivery_mode: "lecture + SQL/index deep dive"
+      - id: "D2-B4"
+        time: "15:15-17:15"
+        title: "3-Tier Semantic Cache (Redis L1 → pgvector L2 → Firestore L3) & Pipeline Hygiene"
+        modules: ["M08", "M09"]
+        demos: ["DEMO-4"]
+        scars: ["SCAR-6"]
+        delivery_mode: "lecture + live benchmark (DEMO-4)"
+
+  day_3:
+    theme: "Multimodal Reality, Hard Security Boundaries & Production Readiness"
+    contact_hours: 6.5
+    blocks:
+      - id: "D3-B1"
+        time: "09:00-10:30"
+        title: "Multimodal Photo-to-Poem & Open-Upload Defense (Model Armor)"
+        modules: ["M10"]
+        demos: ["DEMO-5"]
+        scars: ["SCAR-7"]
+        delivery_mode: "lecture + audience QR live demo (DEMO-5A)"
+      - id: "D3-B2"
+        time: "10:45-12:15"
+        title: "Complex Vertical Ancient-Book OCR Pipeline & Closed-Loop Indexing"
+        modules: ["M11"]
+        demos: ["DEMO-5"]
+        scars: ["SCAR-7"]
+        delivery_mode: "lecture + live pipeline demo (DEMO-5B)"
+      - id: "D3-B3"
+        time: "13:30-15:00"
+        title: "Security Boundaries in Code & IAM (Secret Manager, 3-Tier Auth & Redlines)"
+        modules: ["M12"]
+        demos: ["DEMO-6"]
+        scars: ["SCAR-7"]
+        delivery_mode: "lecture + live audit demo (DEMO-6A)"
+      - id: "D3-B4"
+        time: "15:15-17:15"
+        title: "OpenTelemetry Waterfall, Alerting/Circuit-Breakers, 30-Day Rollout & Stage 2 Bridge"
+        modules: ["M13", "M14"]
+        demos: ["DEMO-6"]
+        scars: []
+        delivery_mode: "live observability demo (DEMO-6B) + exam + roadmap"
+
+modules:
+  - id: "M01"
+    title: "Cloud AI 5-Layer Stack & Model API Discipline"
+    block_id: "D1-B1"
+    demo_ids: []
+    scar_ids: ["SCAR-1"]
+  - id: "M02"
+    title: "Prompting, RAG 3 Decisions & Grounding"
+    block_id: "D1-B2"
+    demo_ids: ["DEMO-1"]
+    scar_ids: ["SCAR-2"]
+  - id: "M03"
+    title: "Low-Code Triage, Workflow Builder & Antigravity Teaser"
+    block_id: "D1-B3"
+    demo_ids: []
+    scar_ids: []
+  - id: "M04"
+    title: "Deterministic Tool-Calling Agents (ADK + verify_poem_rhythm)"
+    block_id: "D1-B4"
+    demo_ids: ["DEMO-2"]
+    scar_ids: ["SCAR-3"]
+  - id: "M05"
+    title: "Containerizing AI Apps & Cloud Run Concurrency Scaling"
+    block_id: "D2-B1"
+    demo_ids: []
+    scar_ids: ["SCAR-4"]
+  - id: "M06"
+    title: "Async Queues (Cloud Tasks / Pub/Sub), HTTP 202 & DLQ"
+    block_id: "D2-B2"
+    demo_ids: ["DEMO-3"]
+    scar_ids: ["SCAR-5"]
+  - id: "M07"
+    title: "Vector Storage & Hybrid Retrieval (Firestore + pgvector)"
+    block_id: "D2-B3"
+    demo_ids: []
+    scar_ids: ["SCAR-5", "SCAR-6"]
+  - id: "M08"
+    title: "Three-Tier Semantic Caching (Redis → pgvector → Firestore)"
+    block_id: "D2-B4"
+    demo_ids: ["DEMO-4"]
+    scar_ids: ["SCAR-6"]
+  - id: "M09"
+    title: "Data Pipeline Hygiene & Idempotent Re-Indexing"
+    block_id: "D2-B4"
+    demo_ids: ["DEMO-4"]
+    scar_ids: []
+  - id: "M10"
+    title: "Multimodal Photo-to-Poem & Open-Upload Defense"
+    block_id: "D3-B1"
+    demo_ids: ["DEMO-5"]
+    scar_ids: ["SCAR-7"]
+  - id: "M11"
+    title: "Complex Vertical Ancient-Book OCR & Closed-Loop Indexing"
+    block_id: "D3-B2"
+    demo_ids: ["DEMO-5"]
+    scar_ids: ["SCAR-7"]
+  - id: "M12"
+    title: "Security Boundaries in Code & IAM (Secret Manager + Redlines)"
+    block_id: "D3-B3"
+    demo_ids: ["DEMO-6"]
+    scar_ids: ["SCAR-7"]
+  - id: "M13"
+    title: "OpenTelemetry Waterfall & Cloud Trace / Log Explorer"
+    block_id: "D3-B4"
+    demo_ids: ["DEMO-6"]
+    scar_ids: []
+  - id: "M14"
+    title: "Alerting, Circuit-Breakers, 30-Day Rollout & Stage 2 Bridge"
+    block_id: "D3-B4"
+    demo_ids: []
+    scar_ids: []
+
+demos:
+  - id: "DEMO-1"
+    title: "RAG On/Off Toggle & Empty-Retrieval Guard (Gemini + Agent Search)"
+    block_id: "D1-B2"
+    module_ids: ["M02"]
+    demohub_panel: "Demo1PromptFlowPanel"
+    legacy_cli: "demo1_promptflow_rag.py"
+  - id: "DEMO-2"
+    title: "ADK 3-Tool Agent & Deterministic verify_poem_rhythm Referee Loop"
+    block_id: "D1-B4"
+    module_ids: ["M04"]
+    demohub_panel: "Demo2AgentPanel"
+    legacy_cli: "demo2_agent_tools.py"
+  - id: "DEMO-3"
+    title: "Cloud Run + Cloud Tasks 5-Request HTTP 202 Async Spike & DLQ"
+    block_id: "D2-B2"
+    module_ids: ["M06"]
+    demohub_panel: "Demo3AsyncQueuePanel"
+    legacy_cli: "test_async_queue.py"
+  - id: "DEMO-4"
+    title: "3-Tier Cache Benchmark & pgvector Pre-Filter vs. Post-Filter Proof"
+    block_id: "D2-B4"
+    module_ids: ["M08", "M09"]
+    demohub_panel: "Demo4ThreeTierPanel"
+    legacy_cli: "three_tier_query.py"
+  - id: "DEMO-5"
+    title: "Mobile QR Photo-to-Poem + Model Armor Block + Vertical OCR Closed Loop"
+    block_id: "D3-B1"
+    module_ids: ["M10", "M11"]
+    demohub_panel: "Demo5MultimodalDocPanel"
+    legacy_cli: "ancient_book_pipeline.py"
+  - id: "DEMO-6"
+    title: "Secret Manager Zero-Plaintext + OTel Waterfall & 2 Diagnostic Queries"
+    block_id: "D3-B3"
+    module_ids: ["M12", "M13"]
+    demohub_panel: "Demo6ObservabilityPanel"
+    legacy_cli: "keyvault_demo.py + otel_demo.py"
+
+scars:
+  - id: "SCAR-1"
+    title: "15s SDK default timeout vs. 100s model run + shared retry timeout signal"
+    module_ids: ["M01"]
+    block_ids: ["D1-B1"]
+  - id: "SCAR-2"
+    title: "Silent 0-row RAG fallback (fail-open + 0.57% Bai Juyi corpus share)"
+    module_ids: ["M02"]
+    block_ids: ["D1-B2"]
+  - id: "SCAR-3"
+    title: "LLM self-grading fails without a pure-function deterministic referee"
+    module_ids: ["M04"]
+    block_ids: ["D1-B4"]
+  - id: "SCAR-4"
+    title: "CPU-based container autoscaling blind to LLM I/O wait"
+    module_ids: ["M05"]
+    block_ids: ["D2-B1"]
+  - id: "SCAR-5"
+    title: "Missing collections silently returning allow (fail-open) + serverless connection storm"
+    module_ids: ["M06", "M07"]
+    block_ids: ["D2-B2", "D2-B3"]
+  - id: "SCAR-6"
+    title: "Post-filter wipeout on 978-poem corpus (limit: 100, 0.57% Bai Juyi -> 1/3 empty)"
+    module_ids: ["M07", "M08"]
+    block_ids: ["D2-B3", "D2-B4"]
+  - id: "SCAR-7"
+    title: "Vertical OCR hazards, open-upload prompt injection, audit drift & Bid2 Cases A/B"
+    module_ids: ["M10", "M11", "M12"]
+    block_ids: ["D3-B1", "D3-B2", "D3-B3"]
+
+artifacts:
+  readme: "README.md"
+  commercial_outline: "Course_Outline.md"
+  production_scars: "Real_Production_Scars.md"
+  design_rationale: "Design_Rationale_and_Porting_Notes.md"
+  demo_playbook: "Demo_Playbook_GCP.md"
+  day_1_slides: "Day-1-Slides_Marp.md"
+  day_2_slides: "Day-2-Slides_Marp.md"
+  day_3_slides: "Day-3-Slides_Marp.md"
+  day_1_slides_zh: "Day-1-Slides_zh_Marp.md"
+  day_2_slides_zh: "Day-2-Slides_zh_Marp.md"
+  day_3_slides_zh: "Day-3-Slides_zh_Marp.md"
+  exam_bank: "assessment/foundation_exam_bank.yaml"
+  validator_script: "assessment/validate_foundation.py"
+

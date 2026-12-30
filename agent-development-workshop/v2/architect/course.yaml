@@ -7,7 +7,7 @@ release_date: "2026-12-30"
 # Per courseware-kit-schema-v0.2.md §3: tool/platform layer versions move independently of the pedagogical spine
 tool_layer:
   profile_id: "gcp-agentic-2026.12"
-  benchmark_spec: "../../Background/professional_agentic_architect_exam_guide_english.pdf"
+  benchmark_spec: "../../../Background/professional_agentic_architect_exam_guide_english.pdf"
   alternate_profiles_supported:
     - id: "enterprise-multicloud-domestic"
       note: "Swaps GCP-managed services for self-hosted ADK/LangGraph, Cloud-agnostic K8s, OpenAI-compatible Qwen/DeepSeek gateway, pgvector RLS, and domestic GRC/standards refs while preserving all 6 labs and Quality Gates."
@@ -30,6 +30,7 @@ target_audience:
   - "Tech Leads and AI Security/Governance Engineers responsible for moving multi-agent systems out of PoC purgatory into production"
 
 prerequisites:
+  - "Stage 1: WOW-AF-201 (Agent Foundation, ../foundation/README.md) or equivalent hands-on cloud LLM, container, and RAG delivery experience"
   - "Proficiency in Python or TypeScript/Node.js and Git/CI workflows"
   - "Working familiarity with cloud containers/serverless (Cloud Run or Kubernetes) and REST/OAuth 2.0 fundamentals"
   - "Baseline familiarity with LLM APIs (prompting alone is assumed, not taught at length)"
