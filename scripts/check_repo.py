@@ -56,12 +56,23 @@ def update_fence_state(line: str, state: tuple[str, int] | None) -> tuple[tuple[
     return state, False
 
 
+_YAML_KV_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*\s*:\s*.*$")
+_MARP_TRUE_RE = re.compile(r"^marp\s*:\s*true\s*$", re.IGNORECASE)
+
+
 def strip_frontmatter(text: str) -> tuple[bool, list[str]]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return False, lines
     for idx in range(1, len(lines)):
         if lines[idx].strip() == "---":
+            fm_nonempty = [ln.strip() for ln in lines[1:idx] if ln.strip()]
+            if not fm_nonempty:
+                return False, lines
+            if not all(_YAML_KV_RE.match(ln) for ln in fm_nonempty):
+                return False, lines
+            if not any(_MARP_TRUE_RE.match(ln) for ln in fm_nonempty):
+                return False, lines
             return True, lines[idx + 1 :]
     return False, lines
 
