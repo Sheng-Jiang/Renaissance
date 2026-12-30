@@ -6,11 +6,11 @@
 - **Active (edit here):** `agent-development-workshop/v2/` (`foundation/`, `architect/`, `real-practice-in-focus/`), `wow-flight-simulator/`, `scripts/check_repo.py`.
 - **Legacy / Read-only (do not mutate unless asked):** `module-1`..`module-8`, `agent-development-workshop/v1/`.
 
-## Mandatory Sensor (Run Before Commit)
+## Mandatory Sensors (Run Before Commit)
 ```bash
-python3 scripts/check_repo.py
+python3 scripts/check_repo.py && python3 -m unittest discover -s scripts -p "test_*.py" -v
 ```
-Must exit `0` — checks `validate_foundation.py`, `validate_kit.py`, exact Chinese Marp slide counts (`53/46/44 = 143`) & stamps, all relative links & table column widths, confidentiality terms, and unescaped `$` KaTeX pairs.
+Both must exit `0` — runs `validate_foundation.py`, `validate_kit.py`, exact Chinese Marp slide counts (`53/46/44 = 143`) & stamps, CommonMark-aware link/table checks, CJK-safe confidentiality guard, KaTeX `$` lint, and mutation tests over `scripts/harness_lib.py`.
 
 ## Courseware Standards
 - Schema & exam ratios: `courseware-kit-schema-v0.2.md` (Single/Multi/T-F `5:2:3`; Intermediate `6:3:1`, Advanced `6:2:2`).
