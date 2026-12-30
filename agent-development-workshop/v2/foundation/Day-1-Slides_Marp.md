@@ -177,6 +177,7 @@ When to stay in **`Workflow Builder` / `Agent Search`** vs. drop into **custom `
   - Automated `Agents CLI` workflows
 
 > *Build it cleanly once in Stage 1 so you can constrain an agent to build it safely in Stage 2.*
+> *Real Practice in Focus (`EP01` — Lauren Tan / `@poteto`):* **"If you want to go fast, go deep first"** — earn trust in one deterministic inner loop before scaling parallel agents (`../real-practice-in-focus/EP01_Lauren_Tan_Poteto_Inverted_Trust_Pyramid.md`).
 
 ---
 

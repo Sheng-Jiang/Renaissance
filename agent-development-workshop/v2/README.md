@@ -24,6 +24,13 @@ Teams routinely stall when jumping straight to multi-agent graphs (`A2A`), polic
 
 ---
 
+## Modular Freshness Slot — [`real-practice-in-focus/`](real-practice-in-focus/README.md)
+
+Reusable 15-minute, 5-part practitioner briefings that evolve independently of the core exam-aligned spine:
+- **[`EP01` — Lauren Tan (`@poteto` / 土豆姐): The Inverted Trust Pyramid & Prose Diet](real-practice-in-focus/EP01_Lauren_Tan_Poteto_Inverted_Trust_Pyramid.md)** (`pstack`, `noodle`, `TLA+` verification meta-skills, *"go deep before going parallel"*, and 3 enterprise reality checks). Primary slot: `WOW-AA-301` `D1-B4`; teaser: `WOW-AF-201` `M03`.
+
+---
+
 ## Portfolio Context
 
 - **Layer 3 — Business, PMO & Hybrid Delivery Governance:** [`/wow-flight-simulator`](../../wow-flight-simulator/README.md) (`WOW-FS-101`, `r1.0.0`, 2 days)

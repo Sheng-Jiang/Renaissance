@@ -69,6 +69,8 @@
 
 ## D1-B4 · 15:00–17:00 · Harness Engineering in Antigravity & Quality Gate 1 (`2.2`)
 
+> **Featured Slot (15 min, optional drop-in) — *Real Practice in Focus · EP01*:** Walk through [EP01_Lauren_Tan_Poteto_Inverted_Trust_Pyramid.md](../real-practice-in-focus/EP01_Lauren_Tan_Poteto_Inverted_Trust_Pyramid.md) (*Grok Bot / `pstack` / Inverted Trust Pyramid / Prose Diet*) right before `LAB-2` to anchor why `AA-RE-01` (*Prompt-as-Guardrail*) and `AA-RE-02` (*Monolithic Context Dump*) kill agent throughput in practice—plus the 3 enterprise reality checks (brownfield fences, regulatory provenance, irreversible side effects).
+
 1. **Anatomy of an Enterprise `Antigravity` Harness (`2.2` — 30 min):**
    - Walk through the 5 customization primitives tested in `2.2` (using Thoughtworks' **Guides vs. Sensors** lens):
      - **Rules** (always-on feedforward repository invariants—e.g., non-interactive CLI flags, zero secret echoing).

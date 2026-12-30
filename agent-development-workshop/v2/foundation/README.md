@@ -55,16 +55,20 @@ Powered by the `Poetry / 声律华章` **Live / Mock Dual-Driver `DemoHub`**, th
 
 ```text
 agent-development-workshop/v2/foundation/
-├── README.md                            # This overview & 14×6×7 course map
-├── course.yaml                          # Single-source manifest (WOW-AF-201, v2, Intermediate)
-├── Course_Outline.md                    # Commercial outline (EN + 中文摘要)
-├── Real_Production_Scars.md             # Full catalog of 7 production scars & Stage 2 upgrades
-├── Demo_Playbook_GCP.md                 # Turnkey GCP instructor playbook for Demos 1–6 (Live/Mock)
-├── Day-1-Slides_Marp.md                 # Marp deck: M01–M04 + Demos 1–2
-├── Day-2-Slides_Marp.md                 # Marp deck: M05–M09 + Demos 3–4
-├── Day-3-Slides_Marp.md                 # Marp deck: M10–M14 + Demos 5–6 + Stage 2 bridge
+├── README.md                                  # This overview & 14×6×7 course map
+├── course.yaml                                # Single-source manifest (WOW-AF-201, v2, Intermediate)
+├── Course_Outline.md                          # Commercial outline (EN + 中文摘要)
+├── Real_Production_Scars.md                   # Full catalog of 7 production scars & Stage 2 upgrades
+├── Design_Rationale_and_Porting_Notes.md      # Why Poetry won, Demo 5 split, cut order, Node/Python split
+├── Demo_Playbook_GCP.md                       # Turnkey GCP instructor playbook for Demos 1–6 (Live/Mock)
+├── Day-1-Slides_zh_Marp.md                    # Faithful 53-slide Chinese Marp port (GCP re-skinned)
+├── Day-2-Slides_zh_Marp.md                    # Faithful 46-slide Chinese Marp port (GCP re-skinned)
+├── Day-3-Slides_zh_Marp.md                    # Faithful 44-slide Chinese Marp port (GCP re-skinned, full M14)
+├── Day-1-Slides_Marp.md                       # Concise English companion deck: M01–M04 + Demos 1–2
+├── Day-2-Slides_Marp.md                       # Concise English companion deck: M05–M09 + Demos 3–4
+├── Day-3-Slides_Marp.md                       # Concise English companion deck: M10–M14 + Demos 5–6
 └── assessment/
-    ├── foundation_exam_bank.yaml        # 20 items (100 pts, 5:2:3 types, 6:3:1 Intermediate) + 2 spares
-    └── validate_foundation.py           # Executable validator (coverage, ratios, links, confidentiality)
+    ├── foundation_exam_bank.yaml              # 20 items (100 pts, 5:2:3 types, 6:3:1 Intermediate) + 2 spares
+    └── validate_foundation.py                 # Executable validator (coverage, ratios, links, confidentiality)
 ```
 
