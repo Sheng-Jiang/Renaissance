@@ -32,6 +32,42 @@ _FENCE_OPEN_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 _YAML_KV_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*\s*:\s*.*$")
 _MARP_TRUE_RE = re.compile(r"^marp\s*:\s*true\s*$", re.IGNORECASE)
 _TIME_RANGE_RE = re.compile(r"^(\d{2}):(\d{2})-(\d{2}):(\d{2})$")
+_FORBIDDEN_DECL_RE = re.compile(
+    r"^\s*FORBIDDEN_TERMS(?:\s*:\s*[^=]+)?\s*=\s*\(.*?\)",
+    re.MULTILINE | re.DOTALL,
+)
+
+
+def is_str_list(val: object) -> bool:
+    """Return True if val is a list containing only strings."""
+    return isinstance(val, list) and all(isinstance(x, str) for x in val)
+
+
+def is_valid_type_code(val: object) -> bool:
+    """Return True strictly for integer item type codes 0, 1, or 2 (rejects bool/str)."""
+    return type(val) is int and val in (0, 1, 2)
+
+
+def is_valid_difficulty(val: object) -> bool:
+    """Return True strictly for integer difficulty codes 1, 2, or 3 (rejects bool/str)."""
+    return type(val) is int and val in (1, 2, 3)
+
+
+def is_valid_multi_answer(
+    ans: object, opts: dict, *, allow_concat_str: bool = False
+) -> bool:
+    """Validate multi-select answer safely without raising TypeError on unhashable items."""
+    if allow_concat_str and isinstance(ans, str):
+        chars = list(ans.strip())
+        return len(chars) >= 2 and len(set(chars)) == len(chars) and set(chars).issubset(opts)
+    if isinstance(ans, list):
+        return (
+            len(ans) >= 2
+            and all(isinstance(a, str) for a in ans)
+            and len(set(ans)) == len(ans)
+            and set(ans).issubset(opts)
+        )
+    return False
 
 
 def contains_forbidden_term(term: str, text: str) -> bool:
@@ -45,11 +81,7 @@ def contains_forbidden_term(term: str, text: str) -> bool:
 
 def scan_confidential_terms(text: str, *, skip_declaration: bool = False) -> list[str]:
     """Return all forbidden terms found in text."""
-    scan_text = text
-    if skip_declaration:
-        scan_text = "\n".join(
-            ln for ln in text.splitlines() if "FORBIDDEN_TERMS" not in ln
-        )
+    scan_text = _FORBIDDEN_DECL_RE.sub("", text) if skip_declaration else text
     return [term for term in FORBIDDEN_TERMS if contains_forbidden_term(term, scan_text)]
 
 
@@ -169,4 +201,3 @@ def scan_markdown_links_and_tables(md_path: Path, display_name: str | None = Non
         if len(cols) > 1:
             issues.append(f"Table column mismatch {label} at EOF: {cols}")
     return issues
-
