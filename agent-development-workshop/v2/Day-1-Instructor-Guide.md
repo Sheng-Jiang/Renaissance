@@ -1,6 +1,6 @@
 # Day 1 Instructor Guide — Triage, Context Engineering & Coding-Agent Harnesses
 
-**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `r2.0.0`)  
+**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `v2`)  
 **Exam Coverage:** **Section 1 (~13%)** (`1.1`, `1.2`) + **Section 2 (~17%)** (`2.1`, `2.2`) = **~30% of Exam**  
 **Contact Hours:** 6.5h (09:00–17:00)  
 **Quality Gate 1:** Learner configures a sandboxed `Antigravity` workspace with an `MCP` server, authors a progressive-disclosure `SKILL.md` + deterministic `before_tool` hook + subagent, verifies it via `Agents CLI`, and proves measurable lift over a no-skill baseline.

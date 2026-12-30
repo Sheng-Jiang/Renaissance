@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validator for Agentic Architect & Harness Engineering Kit (WOW-AA-301, r2.0.0).
+Validator for Agentic Architect & Harness Engineering Kit (WOW-AA-301, v2).
 
 Enforces single-source kit integrity inspired by courseware-kit-schema-v0.2.md Appendix A
 plus 100% traceability against Google Cloud's Professional Agentic Architect Exam Guide:

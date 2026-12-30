@@ -1,7 +1,7 @@
 sku: WOW-AA-301
 title: "Agentic Architect & Harness Engineering Intensive"
 subtitle: "Designing, Evaluating, and Governing Production Agent Systems on Google Cloud"
-version: "r2.0.0"
+version: "v2"
 release_date: "2026-12-30"
 
 # Per courseware-kit-schema-v0.2.md §3: tool/platform layer versions move independently of the pedagogical spine

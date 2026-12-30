@@ -1,6 +1,6 @@
 # Day 2 Instructor Guide — Custom ADK Architecture, Domain RAG & Multi-Agent Protocols
 
-**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `r2.0.0`)  
+**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `v2`)  
 **Exam Coverage:** **Section 3 (~33% — Largest Single Domain on the Exam!)** (`3.1`, `3.2`, `3.3`)  
 **Contact Hours:** 6.5h (09:00–17:00)  
 **Quality Gate 2:** Learner ships a 2-agent **ADK** workflow (`Planner/Triage` + `Compliance/Retrieval Specialist`) backed by managed session/memory, `Skill Registry` & `Agent Registry`, tenant-isolated `Vector Search`/`Agent Retrieval` with reranking, and authenticated **`MCP` + `Agent2Agent (A2A)`** handoffs—passing a cross-tenant isolation check.

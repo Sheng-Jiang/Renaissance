@@ -1,6 +1,6 @@
 # Day 3 Instructor Guide — Continuous Evaluation, Drift Ops & Principal Access Boundaries
 
-**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `r2.0.0`)  
+**Course:** Agentic Architect & Harness Engineering (`WOW-AA-301`, `v2`)  
 **Exam Coverage:** **Section 4 (~22%)** (`4.1`, `4.2`) + **Section 5 (~15%)** (`5.1`, `5.2`) = **~37% of Exam**  
 **Contact Hours:** 6.5h (09:00–17:00)  
 **Quality Gate 3:** Learner wires an automated `ADK evalset` + `Gen AI evaluation service` regression gate into CI, diagnoses and fixes **3 live production scars** on `Cloud Run` / `Agent Runtime` using `Cloud Trace` & `Cloud Logging`, enforces `Principal Access Boundary (PAB)` + `Agent Gateway` + `Model Armor` + `HITL` interrupts that survive a live red-team attempt, and completes the Mock Certification Exam debrief.

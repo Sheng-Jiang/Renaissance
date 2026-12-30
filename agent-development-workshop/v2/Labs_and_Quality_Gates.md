@@ -1,4 +1,4 @@
-# Hands-On Labs & Quality Gates Specification (`WOW-AA-301`, `r2.0.0`)
+# Hands-On Labs & Quality Gates Specification (`WOW-AA-301`, `v2`)
 
 **Design Rule:** Every lab starts from a **realistic, scarred enterprise codebase**—never an empty folder. Learners are graded at daily **Quality Gates** by proving behavior via passing sensors, traces, and refusal logs, paired with diagnostic feedback naming the specific architectural reasoning error.
 

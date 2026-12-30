@@ -2,14 +2,14 @@
 marp: true
 theme: default
 paginate: true
-header: "Agentic Architect & Harness Engineering · WOW-AA-301 (r2.0.0)"
+header: "Agentic Architect & Harness Engineering · WOW-AA-301 (v2)"
 footer: "Aligned to Google Cloud Professional Agentic Architect · FDE v2.0 Technical Track"
 ---
 
 # Agentic Architect & Harness Engineering
 ## Designing, Evaluating & Governing Production Agent Systems
 
-**3-Day Intensive (`WOW-AA-301`, `r2.0.0`) · 19.5 Contact Hours**  
+**3-Day Intensive (`WOW-AA-301`, `v2`) · 19.5 Contact Hours**  
 *100% Aligned to the Google Cloud Professional Agentic Architect Exam Blueprint*
 
 ---

@@ -1,4 +1,4 @@
-# Canonical Assessment Blueprint & Calibrated Scenario Bank (WOW-AA-301, r2.0.0)
+# Canonical Assessment Blueprint & Calibrated Scenario Bank (WOW-AA-301, v2)
 # Structure aligns with courseware-kit-schema-v0.2.md Appendix A:
 #   - Every item carries explicit block provenance (taught_in_block) & exam_section (1.1 - 5.2)
 #   - Type encoding: 0 = Single-Choice (单选), 1 = Multi-Select (多选), 2 = True/False (判断)
@@ -8,7 +8,7 @@
 
 metadata:
   sku: "WOW-AA-301"
-  version: "r2.0.0"
+  version: "v2"
   paper_mode: "calibrated_rehearsal_20" # 5:2:3 type ratio (10:4:6), 6:2:2 Advanced difficulty ratio (12:4:4), 100 pts total
   course_level: "advanced" # 高级 -> 6:2:2 difficulty distribution
   total_points: 100
