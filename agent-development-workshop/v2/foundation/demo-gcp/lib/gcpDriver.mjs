@@ -38,7 +38,7 @@ export async function callGeminiWithFreshTimeout(prompt, { timeoutMs = 20000, ma
   let lastErr = null;
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    // SCAR-1 rule: ALWAYS create a fresh timeout signal per retry
+    // SCAR-1 rule: ALWAYS create a fresh timeout signal per retry covering headers AND body
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -48,14 +48,15 @@ export async function callGeminiWithFreshTimeout(prompt, { timeoutMs = 20000, ma
         signal: controller.signal,
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
       });
-      clearTimeout(timer);
+      const rawBody = await res.text();
       if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-      const data = await res.json();
+      const data = JSON.parse(rawBody);
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
       return { live: true, text, attempts: attempt };
     } catch (err) {
-      clearTimeout(timer);
       lastErr = err;
+    } finally {
+      clearTimeout(timer);
     }
   }
   return { live: true, text: null, error: String(lastErr), attempts: maxRetries };

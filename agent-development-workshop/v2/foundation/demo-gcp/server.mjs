@@ -54,14 +54,29 @@ const LOGGING_QUERIES = [
 ];
 
 function readBody(req) {
+  const MAX_BYTES = 5 * 1024 * 1024;
   return new Promise((resolve, reject) => {
-    let data = "";
+    const chunks = [];
+    let totalBytes = 0;
+    let failed = false;
     req.on("data", (chunk) => {
-      data += chunk;
-      if (data.length > 5 * 1024 * 1024) reject(new Error("Payload too large"));
+      if (failed) return;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      totalBytes += buf.length;
+      if (totalBytes > MAX_BYTES) {
+        failed = true;
+        req.destroy();
+        reject(new Error("Payload too large"));
+        return;
+      }
+      chunks.push(buf);
     });
-    req.on("end", () => resolve(data));
-    req.on("error", reject);
+    req.on("end", () => {
+      if (!failed) resolve(Buffer.concat(chunks).toString("utf8"));
+    });
+    req.on("error", (err) => {
+      if (!failed) reject(err);
+    });
   });
 }
 
@@ -69,7 +84,7 @@ function sendJson(res, status, payload) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id",
+    "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id, X-Demo-Token, Authorization",
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   });
   res.end(JSON.stringify(payload));
@@ -94,9 +109,11 @@ function serveStatic(pathname, res) {
 
 export function createServer() {
   const tasks = new Map();
-  const idempotencyMap = new Map();
+  const idempotencyMap = new Map(); // key: `${tenantId}:${idempotency_key}` -> { taskId, expiresAt }
+  const liveRateBuckets = new Map(); // key: tenantId -> timestamps[]
   const uploads = [];
   const auditLogs = [];
+  const IDEMPOTENCY_TTL_MS = 60 * 60 * 1000;
   let lastSpans = [
     { name: "http.ingress", startMs: 0, durationMs: 4210, status: "OK" },
     { name: "redis.l1.get", startMs: 4, durationMs: 2, status: "MISS" },
@@ -105,6 +122,16 @@ export function createServer() {
     { name: "tool.verify_poem_rhythm", startMs: 3862, durationMs: 4, status: "PASS" },
     { name: "response.stream_end", startMs: 3868, durationMs: 342, status: "OK" },
   ];
+
+  function checkLiveRateLimit(tenantId) {
+    const maxPerMin = Math.max(1, Number(process.env.MAX_LIVE_CALLS_PER_MIN) || 10);
+    const cutoff = Date.now() - 60_000;
+    const recent = (liveRateBuckets.get(tenantId) || []).filter((ts) => ts > cutoff);
+    if (recent.length >= maxPerMin) return false;
+    recent.push(Date.now());
+    liveRateBuckets.set(tenantId, recent);
+    return true;
+  }
 
   function recordAudit({ actorUserId, tenantId, event, retrievalHitCount = null, toolName = null, sideEffect = null }) {
     auditLogs.unshift({
@@ -150,10 +177,22 @@ export function createServer() {
       res.writeHead(204, {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id",
+        "Access-Control-Allow-Headers": "Content-Type, X-User-Id, X-Tenant-Id, X-Demo-Token, Authorization",
       });
       res.end();
       return;
+    }
+
+    // Optional token guard for live Cloud Run deployments with GEMINI_API_KEY
+    const requiredToken = process.env.DEMO_ACCESS_TOKEN;
+    if (requiredToken && pathname.startsWith("/api/")) {
+      const authHeader = String(req.headers.authorization || "");
+      const provided =
+        req.headers["x-demo-token"] ||
+        (authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "");
+      if (provided !== requiredToken) {
+        return sendJson(res, 401, { error: "UNAUTHORIZED", message: "Valid X-Demo-Token or Bearer token required." });
+      }
     }
 
     try {
@@ -216,6 +255,9 @@ export function createServer() {
         let answer = "今夜月色皎洁，令人想起远方亲友，愿大家岁岁平安团圆。（无真实典故支撑，典型空泛生成）";
         let groundedness = 36;
         let metricCompliance = 72;
+        let mode = getDriverMode().mode;
+        let status = "OK";
+        let warning = null;
 
         if (useRag && hits.length > 0) {
           const refs = hits.map((h) => `《${h.title}》（${h.author}）`).join("、");
@@ -227,24 +269,37 @@ export function createServer() {
             groundedness = 86;
             metricCompliance = 90;
           }
+          if (getDriverMode().live && !checkLiveRateLimit(tenantId)) {
+            return sendJson(res, 429, { error: "RATE_LIMITED", message: "Live Gemini rate limit exceeded for tenant." });
+          }
           const live = await callGeminiWithFreshTimeout(
             `基于以下材料回答：${hits.map((h) => h.content).join("；")}\n问题：${query}`
           );
-          if (live.live && live.text) answer = live.text;
+          if (live.live) {
+            if (live.text) {
+              answer = live.text;
+            } else {
+              status = "LIVE_DEGRADED";
+              mode = "LIVE · DEGRADED (FALLBACK)";
+              warning = `Live Gemini call failed (${live.error || "empty response"}) — explicitly degraded to sandbox fallback.`;
+              recordAudit({ actorUserId, tenantId, event: "live_gemini_degraded", retrievalHitCount: hits.length, toolName: "gemini" });
+            }
+          }
         } else if (useRag && hits.length === 0 && badFailOpen) {
           groundedness = 22;
+          status = "SILENT_FAIL_OPEN";
           answer = "（Bad Fail-Open 模式）检索返回 0 条但未报错，模型直接编造了不存在的宋代词句！";
         }
 
         lastSpans = [
           { name: "http.ingress", startMs: 0, durationMs: 245, status: "OK" },
           { name: "agent_search.retrieve", startMs: 5, durationMs: useRag ? 34 : 0, status: useRag ? `HIT(${hits.length})` : "BYPASS" },
-          { name: "gemini.generate", startMs: 42, durationMs: 196, status: "OK" },
+          { name: "gemini.generate", startMs: 42, durationMs: 196, status },
         ];
 
         return sendJson(res, 200, {
-          mode: getDriverMode().mode,
-          status: hits.length === 0 && badFailOpen ? "SILENT_FAIL_OPEN" : "OK",
+          mode,
+          status,
           useRag,
           useFewShot,
           retrievalHitCount: hits.length,
@@ -252,6 +307,7 @@ export function createServer() {
           metricCompliance,
           sources: hits,
           answer,
+          ...(warning ? { warning } : {}),
         });
       }
 
@@ -297,13 +353,19 @@ export function createServer() {
         const body = JSON.parse((await readBody(req)) || "{}");
         const key = body.idempotency_key || "";
         const poison = Boolean(body.poison);
-        if (key && idempotencyMap.has(key)) {
-          const existingId = idempotencyMap.get(key);
-          return sendJson(res, 202, { taskId: existingId, deduplicated: true, task: tasks.get(existingId) });
+        const scopedKey = key ? `${tenantId}:${key}` : "";
+        const now = Date.now();
+        if (scopedKey && idempotencyMap.has(scopedKey)) {
+          const entry = idempotencyMap.get(scopedKey);
+          if (entry.expiresAt > now && tasks.has(entry.taskId)) {
+            return sendJson(res, 202, { taskId: entry.taskId, deduplicated: true, task: tasks.get(entry.taskId) });
+          }
+          idempotencyMap.delete(scopedKey);
         }
         const taskId = `job-${crypto.randomBytes(4).toString("hex")}`;
         const task = {
           id: taskId,
+          tenantId,
           prompt: body.prompt || "生成一首咏月诗",
           status: "QUEUED",
           attempts: 0,
@@ -312,17 +374,18 @@ export function createServer() {
           updatedAt: new Date().toISOString(),
         };
         tasks.set(taskId, task);
-        if (key) idempotencyMap.set(key, taskId);
+        if (scopedKey) idempotencyMap.set(scopedKey, { taskId, expiresAt: now + IDEMPOTENCY_TTL_MS });
         processTaskAsync(taskId, poison);
         return sendJson(res, 202, { taskId, deduplicated: false, task });
       }
       if (pathname === "/api/demo3/tasks" && method === "GET") {
-        return sendJson(res, 200, { tasks: [...tasks.values()].slice(-20) });
+        const scoped = [...tasks.values()].filter((t) => t.tenantId === tenantId);
+        return sendJson(res, 200, { tasks: scoped.slice(-20) });
       }
       if (pathname === "/api/demo3/replay-dlq" && method === "POST") {
         let replayed = 0;
         for (const t of tasks.values()) {
-          if (t.status === "DLQ") {
+          if (t.tenantId === tenantId && t.status === "DLQ") {
             t.poison = false;
             t.status = "QUEUED";
             processTaskAsync(t.id, false);
@@ -340,28 +403,30 @@ export function createServer() {
         const useCache = body.useCache !== false;
         const cacheKey = `v2:${tenantId}:${author}:${query}`;
 
+        if (body.flushCache) clearCache();
+
         const preHits = searchCorpus({ query, author, filterMode: "pre", limit: 3 });
         const postHits = searchCorpus({ query, author, filterMode: "post", limit: 3 });
 
-        let cached = useCache ? getCache(cacheKey) : null;
+        const cached = useCache ? getCache(cacheKey) : null;
         let tier = "L3_FIRESTORE_AND_L2_PGVECTOR_MISS";
         let latencyMs = 138;
         let speedup = 1;
+        let returnedPreItems = preHits;
 
         if (cached) {
           tier = "L1_MEMORYSTORE_REDIS_HIT";
           latencyMs = 1.8;
           speedup = 76;
+          returnedPreItems = cached.value;
         } else {
           if (body.warmL2) {
             tier = "L2_CLOUD_SQL_PGVECTOR_HIT";
             latencyMs = 28;
             speedup = 5;
           }
-          setCache(cacheKey, preHits);
+          if (useCache) setCache(cacheKey, preHits);
         }
-
-        if (body.flushCache) clearCache();
 
         return sendJson(res, 200, {
           mode: getDriverMode().mode,
@@ -372,10 +437,14 @@ export function createServer() {
           speedup,
           cacheKey,
           corpusStats: CORPUS_STATS,
-          preFilter: { count: preHits.length, recallPct: preHits.length > 0 ? 100 : 0, items: preHits },
+          preFilter: {
+            count: returnedPreItems.length,
+            recallPct: returnedPreItems.length > 0 ? 100 : 0,
+            items: returnedPreItems,
+          },
           postFilter: {
             count: postHits.length,
-            recallPct: preHits.length > 0 ? Math.round((postHits.length / preHits.length) * 100) : 0,
+            recallPct: returnedPreItems.length > 0 ? Math.round((postHits.length / returnedPreItems.length) * 100) : 0,
             items: postHits,
           },
         });
@@ -442,6 +511,7 @@ export function createServer() {
 
       // DEMO 6: Zero-Plaintext Secrets, 6-Field Audit Log & OpenTelemetry Waterfall (SCAR-7C)
       if (pathname === "/api/demo6/observability" && method === "GET") {
+        const tenantLogs = auditLogs.filter((l) => l.tenant_id === tenantId);
         return sendJson(res, 200, {
           mode: getDriverMode().mode,
           secretAudit: {
@@ -450,20 +520,7 @@ export function createServer() {
             authTier: "Workload Identity + Secret Manager (runtime resolution)",
           },
           badAuditExample: { actor: "backend-sa@project.iam.gserviceaccount.com", note: "无法追责具体用户" },
-          auditLogs: auditLogs.length
-            ? auditLogs
-            : [
-                {
-                  who_actor_user_id: actorUserId,
-                  tenant_id: tenantId,
-                  when_started_at: new Date().toISOString(),
-                  when_finished_at: new Date().toISOString(),
-                  event: "rag_search",
-                  retrieval_hit_count: 2,
-                  tool_name: "agent_search",
-                  side_effect: null,
-                },
-              ],
+          auditLogs: tenantLogs,
           spans: lastSpans,
           loggingQueries: LOGGING_QUERIES,
         });

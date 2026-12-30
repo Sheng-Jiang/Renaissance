@@ -50,8 +50,10 @@ function renderDemo1() {
         badFailOpen: document.getElementById("d1Bad").checked,
       }),
     });
+    const out = document.getElementById("d1Out");
+    if (activeTab !== "demo1" || !out) return;
     const cls = data.groundedness >= 90 ? "ok" : data.status === "EMPTY_RETRIEVAL" ? "warn" : "bad";
-    document.getElementById("d1Out").innerHTML = `
+    out.innerHTML = `
       <div class="kpi-row">
         <div class="kpi"><div class="label">状态</div><div class="val ${cls}">${esc(data.status)}</div></div>
         <div class="kpi"><div class="label">接地度</div><div class="val ${cls}">${data.groundedness}</div></div>
@@ -80,7 +82,9 @@ function renderDemo2() {
       method: "POST",
       body: JSON.stringify({ query: document.getElementById("d2Query").value }),
     });
-    document.getElementById("d2Out").innerHTML = `
+    const out = document.getElementById("d2Out");
+    if (activeTab !== "demo2" || !out) return;
+    out.innerHTML = `
       <p><strong>规则意图识别（零模型调用）：</strong>${esc(data.intent.label)}（${data.intent.charCount} 字） · 最大修正轮数：${data.maxRounds}</p>
       <table>
         <tr><th>步骤</th><th>Thought</th><th>Action</th><th>Observation</th></tr>
@@ -93,7 +97,7 @@ function renderDemo2() {
 async function refreshTasks() {
   const { data } = await api("/api/demo3/tasks");
   const el = document.getElementById("d3Table");
-  if (!el) return;
+  if (activeTab !== "demo3" || !el) return;
   el.innerHTML = data.tasks.length
     ? `<table><tr><th>Job ID</th><th>Prompt</th><th>Status</th><th>Attempts</th><th>Detail</th></tr>` +
       data.tasks.map((t) => `<tr><td><code>${esc(t.id)}</code></td><td>${esc(t.prompt)}</td><td><strong>${esc(t.status)}</strong></td><td>${t.attempts}</td><td>${esc(t.error || (t.result ? `PASS (${t.result.score})` : "—"))}</td></tr>`).join("") +
@@ -118,7 +122,8 @@ function renderDemo3() {
   taskPollTimer = setInterval(refreshTasks, 500);
   document.getElementById("d3Burst").onclick = async () => {
     const start = performance.now();
-    const keys = ["k1", "k2", "k3", "k4", "k4"];
+    const runId = Date.now();
+    const keys = [`${runId}-1`, `${runId}-2`, `${runId}-3`, `${runId}-4`, `${runId}-4`];
     const results = await Promise.all(
       keys.map((k, i) =>
         api("/api/demo3/submit", { method: "POST", body: JSON.stringify({ prompt: `诗人比拼任务 #${i + 1}`, idempotency_key: k }) })
@@ -126,16 +131,20 @@ function renderDemo3() {
     );
     const ms = (performance.now() - start).toFixed(1);
     const dedupes = results.filter((r) => r.data.deduplicated).length;
-    document.getElementById("d3Msg").innerHTML = `<strong>5 个请求全部返回 HTTP 202</strong>，总耗时 <strong>${ms}ms</strong>，幂等去重命中 <strong>${dedupes}</strong> 条。`;
+    const msgEl = document.getElementById("d3Msg");
+    if (activeTab !== "demo3" || !msgEl) return;
+    msgEl.innerHTML = `<strong>5 个请求全部返回 HTTP 202</strong>，总耗时 <strong>${ms}ms</strong>，幂等去重命中 <strong>${dedupes}</strong> 条。`;
     refreshTasks();
   };
   document.getElementById("d3Poison").onclick = async () => {
     await api("/api/demo3/submit", { method: "POST", body: JSON.stringify({ prompt: "毒丸测试消息", poison: true }) });
-    refreshTasks();
+    if (activeTab === "demo3") refreshTasks();
   };
   document.getElementById("d3Replay").onclick = async () => {
     const { data } = await api("/api/demo3/replay-dlq", { method: "POST" });
-    document.getElementById("d3Msg").textContent = `已从 DLQ 重放 ${data.replayed} 条任务。`;
+    const msgEl = document.getElementById("d3Msg");
+    if (activeTab !== "demo3" || !msgEl) return;
+    msgEl.textContent = `已从 DLQ 重放 ${data.replayed} 条任务。`;
     refreshTasks();
   };
 }
@@ -162,7 +171,9 @@ function renderDemo4() {
       method: "POST",
       body: JSON.stringify({ query: document.getElementById("d4Query").value, author: document.getElementById("d4Author").value }),
     });
-    document.getElementById("d4Out").innerHTML = `
+    const out = document.getElementById("d4Out");
+    if (activeTab !== "demo4" || !out) return;
+    out.innerHTML = `
       <div class="kpi-row">
         <div class="kpi"><div class="label">命中层级</div><div class="val" style="font-size:13px;">${esc(data.tier)}</div></div>
         <div class="kpi"><div class="label">耗时</div><div class="val ok">${data.latencyMs}ms</div></div>
@@ -176,7 +187,9 @@ function renderDemo4() {
   };
   document.getElementById("d4Flush").onclick = async () => {
     await api("/api/demo4/query", { method: "POST", body: JSON.stringify({ query: "__flush__", flushCache: true, useCache: false }) });
-    document.getElementById("d4Out").textContent = "已清空 Memorystore Redis L1 缓存。";
+    const out = document.getElementById("d4Out");
+    if (activeTab !== "demo4" || !out) return;
+    out.textContent = "已清空 Memorystore Redis L1 缓存。";
   };
 }
 
@@ -218,18 +231,24 @@ function renderDemo5() {
         simulateInjection: document.getElementById("d5Inject").checked,
       }),
     });
-    document.getElementById("d5VisionOut").innerHTML = data.blocked
+    const out = document.getElementById("d5VisionOut");
+    if (activeTab !== "demo5" || !out) return;
+    out.innerHTML = data.blocked
       ? `<p style="color:var(--bad);"><strong>🚫 Model Armor 已拦截：</strong>${esc(data.guard.reason)}</p>`
       : `<p style="color:var(--ok);"><strong>✅ 安全通过</strong>（当前内存上传：${data.activeUploads}）</p><pre class="code">${esc(data.poem)}</pre>`;
   };
   document.getElementById("d5Purge").onclick = async () => {
     const { data } = await api("/api/demo5/uploads", { method: "DELETE" });
-    document.getElementById("d5VisionOut").innerHTML = `<p>已清空 ${data.purged} 份临时上传。</p>`;
+    const out = document.getElementById("d5VisionOut");
+    if (activeTab !== "demo5" || !out) return;
+    out.innerHTML = `<p>已清空 ${data.purged} 份临时上传。</p>`;
   };
   document.getElementById("d5Ocr").onclick = async () => {
     const { data } = await api("/api/demo5/ocr-ingest", { method: "POST" });
     loadStatus();
-    document.getElementById("d5OcrOut").innerHTML = `
+    const out = document.getElementById("d5OcrOut");
+    if (activeTab !== "demo5" || !out) return;
+    out.innerHTML = `
       <p style="color:var(--warn);"><strong>朴素横向 OCR 失败点：</strong>${esc(data.naiveHorizontalOcrError)}</p>
       <table><tr><th>质量指标</th><th>实测</th><th>风险阈值</th></tr>
       ${data.qualityMetrics.map((m) => `<tr><td>${esc(m.name)}</td><td><strong>${esc(m.value)}</strong></td><td>${esc(m.threshold)}</td></tr>`).join("")}</table>
@@ -240,6 +259,7 @@ function renderDemo5() {
 
 async function renderDemo6() {
   const { data } = await api("/api/demo6/observability");
+  if (activeTab !== "demo6") return;
   const total = Math.max(...data.spans.map((s) => s.startMs + s.durationMs), 1);
   host.innerHTML = `
     <h2>Demo 6 · Secret Manager 免密与 OpenTelemetry 瀑布图（SCAR-7C）</h2>

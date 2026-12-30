@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import time
 import urllib.request
 
 
@@ -20,7 +21,8 @@ def run_local_sim() -> None:
 
 
 def run_live(base_url: str) -> None:
-    keys = ["cli-k1", "cli-k2", "cli-k3", "cli-k4", "cli-k4"]
+    run_id = int(time.time() * 1000)
+    keys = [f"cli-{run_id}-1", f"cli-{run_id}-2", f"cli-{run_id}-3", f"cli-{run_id}-4", f"cli-{run_id}-4"]
     out = []
     for idx, key in enumerate(keys, 1):
         payload = json.dumps({"prompt": f"CLI 并发任务 #{idx}", "idempotency_key": key}).encode("utf-8")

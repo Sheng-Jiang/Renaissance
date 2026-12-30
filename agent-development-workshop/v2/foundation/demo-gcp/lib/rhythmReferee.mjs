@@ -14,12 +14,28 @@ const RHYME_GROUP_GUANG = new Set("光霜乡床望窗长茫香凉".split(""));
 const RHYME_GROUP_TANG = new Set("光霜乡流舟愁楼秋头".split(""));
 
 export function detectPoemIntent(rawText) {
-  const cleaned = String(rawText || "").replace(/[^\u4e00-\u9fff]/g, "");
+  const input = String(rawText || "");
+  const cleaned = input.replace(/[^\u4e00-\u9fff]/g, "");
   const count = cleaned.length;
-  if (count === 20) return { mode: "five-jueju", label: "五言绝句", charCount: count, usedModel: false };
-  if (count === 28) return { mode: "seven-jueju", label: "七言绝句", charCount: count, usedModel: false };
-  if (count === 40) return { mode: "five-lushi", label: "五言律诗", charCount: count, usedModel: false };
-  if (count === 56) return { mode: "seven-lushi", label: "七言律诗", charCount: count, usedModel: false };
+
+  // Explicit classical-form keywords take precedence over raw character count
+  if (/七言绝句|七绝/.test(input)) return { mode: "seven-jueju", label: "七言绝句", charCount: count, usedModel: false };
+  if (/五言绝句|五绝/.test(input)) return { mode: "five-jueju", label: "五言绝句", charCount: count, usedModel: false };
+  if (/七言律诗|七律/.test(input)) return { mode: "seven-lushi", label: "七言律诗", charCount: count, usedModel: false };
+  if (/五言律诗|五律/.test(input)) return { mode: "five-lushi", label: "五言律诗", charCount: count, usedModel: false };
+
+  // Apply exact char-count heuristic only to poem-shaped input (4 or 8 equal-length lines)
+  const lines = splitLines(input);
+  const isPoemShaped =
+    (lines.length === 4 || lines.length === 8) &&
+    (lines[0].length === 5 || lines[0].length === 7) &&
+    lines.every((l) => l.length === lines[0].length);
+  if (isPoemShaped) {
+    if (count === 20) return { mode: "five-jueju", label: "五言绝句", charCount: count, usedModel: false };
+    if (count === 28) return { mode: "seven-jueju", label: "七言绝句", charCount: count, usedModel: false };
+    if (count === 40) return { mode: "five-lushi", label: "五言律诗", charCount: count, usedModel: false };
+    if (count === 56) return { mode: "seven-lushi", label: "七言律诗", charCount: count, usedModel: false };
+  }
   return { mode: "prose-to-poem", label: "散文转诗", charCount: count, usedModel: false };
 }
 
