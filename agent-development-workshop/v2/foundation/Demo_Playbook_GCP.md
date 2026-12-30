@@ -2,7 +2,39 @@
 
 **6 Threaded Live Demos · Reference App: `Poetry / 声律华章` (`DemoHub` + CLI Suite) · Live / Mock Dual-Driver Engine**
 
-This playbook ports the working 6-panel **`Poetry / 声律华章` `DemoHub`** and CLI suite (preserved in `Poetry@52475d4` / `archive/2026-09-29-azure-flavor/DEMO-PLAYBOOK.md`) natively onto **Google Cloud**. Every demo tells one connected story: Day 1 builds the grounded app & deterministic agent, Day 2 scales it asynchronously across 3 data tiers, and Day 3 feeds newly OCR'd ancient books **back into Day 1's index** while proving hard security boundaries and end-to-end observability.
+This playbook ports the working 6-panel **`Poetry / 声律华章` `DemoHub`** and CLI suite (preserved in `Poetry@52475d4` / `archive/2026-09-29-azure-flavor/DEMO-PLAYBOOK.md`) natively onto **Google Cloud**. A self-contained runnable edition lives right alongside this playbook in [`demo-gcp/`](demo-gcp/README.md) (`node demo-gcp/server.mjs` + 6 stdlib Python CLI scripts). Every demo tells one connected story: Day 1 builds the grounded app & deterministic agent, Day 2 scales it asynchronously across 3 data tiers, and Day 3 feeds newly OCR'd ancient books **back into Day 1's index** while proving hard security boundaries and end-to-end observability.
+
+---
+
+## 0. GCP 15-Resource SKU & 3-Day Cost Spec (Sandbox Reference)
+
+Provision inside a single disposable GCP project (e.g., `us-central1` or `asia-southeast1`) at T-7 days, and **tear down immediately after Day 3** (`Cloud SQL` and `Memorystore Redis` are the main hourly cost drivers — spin them up just before Day 2 PM if optimizing budget).
+
+| # | Google Cloud Resource | Minimal Classroom SKU / Tier | Used In | Est. Daily Cost (USD) |
+| :-: | :--- | :--- | :---: | :---: |
+| 1 | `Vertex AI` (`Gemini 2.5 Flash` / `Pro`) | Pay-as-you-go | `1, 2, 5` | ~\$0 (token-billed) |
+| 2 | `Vertex AI` Project & Model Garden | Default | `1, 2` | \$0 |
+| 3 | `Agent Search` (Vertex AI Search) | Standard Pay-as-you-go | `1, 2, 4, 5` | ~\$2.00/day |
+| 4 | `Artifact Registry` | `< 1 GB` free tier / minimal | `3` | ~\$0.10/day |
+| 5 | `Cloud Build` | 120 free build-min/day | `3` | \$0 |
+| 6 | `Cloud Run` (API + Worker) | Scale-to-zero / `min-instances=1` during class | `3, 5` | ~\$0–\$0.30/day |
+| 7 | `Cloud Tasks` / `Pub/Sub` + DLQ | Free tier covers workshop burst | `3` | \$0 |
+| 8 | `Firestore` (Native + Vector Index) | Free tier + minimal reads/writes | `4` | ~\$0 |
+| 9 | `Cloud SQL` for PostgreSQL + `pgvector` | `db-f1-micro` / `db-g1-small` | `4` | ~\$0.50–\$1.50/day |
+| 10 | `Memorystore for Redis` | Basic `1 GB` (M1) | `4` | ~\$1.15/day |
+| 11 | `Secret Manager` | 6 free active secret versions | `6` | \$0 |
+| 12 | `Cloud Trace` & `Cloud Logging` | Free monthly ingestion tier | `6` | \$0 |
+| 13 | `Cloud Storage` | Standard bucket (`< 1 GB`) | `3, 5` | ~\$0.02/day |
+| 14 | `Document AI` (Layout / OCR) | Per-page pay-as-you-go | `5` | ~\$0 |
+| 15 | `Model Armor` | Screening API (minimal classroom traffic) | `5` | ~\$0 |
+
+> **Total 3-Day Sandbox Estimate:** ~**\$12–\$18 USD (¥90–130)**. For zero-cost / locked-down classrooms, run [`demo-gcp/server.mjs`](demo-gcp/README.md) in built-in **`MOCK · SANDBOX`** mode.
+
+### Pre-Class Checklist (`B.1–B.4`)
+- **`B.1` Base Environment:** `Node.js 20+` (`npm`), `Python 3.11+`, `gcloud CLI` authenticated, `Git`, browser signed into GCP Console + `http://localhost:8080`.
+- **`B.2` Dependencies:** App & async workers run **Node.js / TypeScript** (zero external npm packages required for `demo-gcp/`); Python is used for corpus loading & CLI scripts (`demo-gcp/scripts/*.py`).
+- **`B.3` Data Prep:** `978`-poem seed corpus (`POET_TARGET = 120`, `~12%` balanced share + `0.57%` raw 白居易 imbalance sample), `1536`-dim embeddings, 3–5 vertical traditional Chinese ancient-book scans, **3 fallback photos** (architecture / landscape / group), and **1 synthetic invoice PDF**.
+- **`B.4` Pre-Deployment Verification:** Confirm `Gemini` replies, `Agent Search` returns hits, `Cloud SQL`/`Firestore`/`Redis` connect (or `MOCK` mode ready), `Model Armor` blocks test injection payload, and QR photo-upload endpoint resolves on mobile Wi-Fi.
 
 ---
 
